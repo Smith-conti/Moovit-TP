@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
+import { UserRound } from "lucide-react";
 export function AuthForm({
   configured,
   confirmationError,
@@ -53,19 +54,50 @@ export function AuthForm({
     }
   }
   return (
-    <section className="panel max-w-md mx-auto">
+    <section className="panel auth-card">
+      <span className="auth-icon">
+        <UserRound size={20} />
+      </span>
       <h1 className="!text-3xl">
         {signup ? "Crea tu cuenta" : "Bienvenido de nuevo"}
       </h1>
       <p className="muted mb-6">
-        Guarda tus líneas y paradas para encontrarlas fácilmente.
+        {signup
+          ? "Crea tu primera cuenta con un correo que puedas confirmar."
+          : "Si aún no tienes usuario, elige Crear cuenta para registrarte en Supabase."}
       </p>
+      <div className="auth-tabs" aria-label="Tipo de acceso">
+        <Button
+          type="button"
+          variant={signup ? "outline" : "default"}
+          disabled={busy}
+          aria-pressed={!signup}
+          onClick={() => {
+            setSignup(false);
+            setMessage("");
+          }}
+        >
+          Acceder
+        </Button>
+        <Button
+          type="button"
+          variant={signup ? "default" : "outline"}
+          disabled={busy}
+          aria-pressed={signup}
+          onClick={() => {
+            setSignup(true);
+            setMessage("");
+          }}
+        >
+          Crear cuenta
+        </Button>
+      </div>
       {!configured && (
         <p className="notice mb-5">
           Configura Supabase para habilitar el acceso.
         </p>
       )}
-      <form key={signup ? "signup" : "login"} onSubmit={submit}>
+      <form id="auth-form" key={signup ? "signup" : "login"} onSubmit={submit}>
         <div className="field">
           <label htmlFor="email">Correo electrónico</label>
           <input
@@ -100,7 +132,45 @@ export function AuthForm({
       </p>
       <button
         type="button"
-        className="mt-5 text-teal-800 underline"
+        className="resend-link underline block"
+        disabled={busy || !configured}
+        onClick={async () => {
+          const form = document.getElementById("auth-form") as HTMLFormElement;
+          const email = String(new FormData(form).get("email") ?? "");
+          if (!email) {
+            setMessage(
+              "Escribe tu correo para reenviar el enlace de confirmación.",
+            );
+            return;
+          }
+          setBusy(true);
+          try {
+            const response = await fetch("/api/auth", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "resend", email }),
+            });
+            const result = await response.json();
+            if (!response.ok) throw new Error(result.error);
+            setMessage(
+              "Si la cuenta requiere confirmación, recibirás un nuevo enlace en tu correo.",
+            );
+          } catch (error) {
+            setMessage(
+              error instanceof Error
+                ? error.message
+                : "No se pudo reenviar el enlace.",
+            );
+          } finally {
+            setBusy(false);
+          }
+        }}
+      >
+        Reenviar correo de confirmación
+      </button>
+      <button
+        type="button"
+        className="switch-auth text-teal-800 underline"
         disabled={busy}
         onClick={() => {
           setSignup(!signup);

@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-test("usa lugares de Cusco y dibuja geometrías viales de colores por cada transbordo", async ({
+test("usa lugares de Cusco y dibuja un único trazado vial para la ruta óptima", async ({
   page,
 }) => {
   await page.goto("/direcciones");
@@ -44,10 +44,10 @@ test("usa lugares de Cusco y dibuja geometrías viales de colores por cada trans
     page.getByRole("heading", { name: "54 min · 1 transbordo" }),
   ).toBeVisible();
   const paths = page.locator('.leaflet-overlay-pane path[stroke-width="5"]');
-  await expect(paths).toHaveCount(2);
-  expect(await paths.nth(0).getAttribute("stroke")).not.toBe(
-    await paths.nth(1).getAttribute("stroke"),
-  );
+  await expect(paths).toHaveCount(1);
+  await expect(paths).toHaveAttribute("stroke", "#0f766e");
+  const geometry = await paths.getAttribute("d");
+  expect((geometry?.match(/L/g) ?? []).length).toBeGreaterThan(10);
   await page.evaluate(
     () =>
       new Promise<void>((resolve) =>

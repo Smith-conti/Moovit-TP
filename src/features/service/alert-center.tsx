@@ -8,6 +8,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { requestNotifications, notify } from "@/lib/browser-notifications";
 import { useServiceFeed } from "./use-service-feed";
+import { Bell } from "lucide-react";
 type AlertScope = {
   network: Network;
   lineIds: string[];
@@ -59,11 +60,14 @@ export function ServiceAlertPanel({
   }, [enabled, error, alerts]);
   return (
     <section
-      className="panel mt-6"
+      className="panel service-center mt-6"
       aria-label={personal ? "Alertas de tus favoritos" : "Estado del servicio"}
     >
       <div className="flex justify-between items-start gap-4 flex-wrap">
-        <h2>{personal ? "Cambios de tus favoritos" : "Estado del servicio"}</h2>
+        <h2 className="service-center-heading">
+          <Bell size={18} />
+          {personal ? "Cambios de tus favoritos" : "Estado del servicio"}
+        </h2>
         {personal && (
           <Button
             variant="outline"

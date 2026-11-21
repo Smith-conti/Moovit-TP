@@ -3,6 +3,7 @@ import { isConfigured, supabaseServer } from "@/lib/supabase/server";
 import { AuthForm } from "@/features/auth/auth-form";
 import { headers } from "next/headers";
 import { presentationLogin } from "@/lib/auth/presentation-login";
+import { AuthStory } from "@/features/auth/auth-story";
 export const dynamic = "force-dynamic";
 export default async function Login({
   searchParams,
@@ -18,12 +19,15 @@ export default async function Login({
   }
   const params = await searchParams;
   return (
-    <main>
-      <AuthForm
-        configured={isConfigured()}
-        confirmationError={params.confirmation === "error"}
-        presentation={presentationLogin((await headers()).get("host") ?? "")}
-      />
+    <main className="auth-layout">
+      <AuthStory />
+      <div className="auth-form-wrap">
+        <AuthForm
+          configured={isConfigured()}
+          confirmationError={params.confirmation === "error"}
+          presentation={presentationLogin((await headers()).get("host") ?? "")}
+        />
+      </div>
     </main>
   );
 }

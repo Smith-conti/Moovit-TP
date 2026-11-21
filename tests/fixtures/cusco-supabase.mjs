@@ -66,8 +66,9 @@ const tables = {
     },
   ],
   favorites: [],
+  profiles: [],
 };
-const users = ["ana", "bruno"].map((name, i) => ({
+const users = ["ana", "bruno", "admin", "diseno"].map((name, i) => ({
   id: `90000000-0000-4000-8000-00000000000${i + 1}`,
   aud: "authenticated",
   role: "authenticated",
@@ -116,6 +117,24 @@ function send(response, status, data, headers = {}) {
 createServer(async (request, response) => {
   try {
     const url = new URL(request.url, "http://127.0.0.1:54329");
+    if (url.pathname === "/auth/v1/signup" && request.method === "POST") {
+      const input = await body(request);
+      if (users.some((u) => u.email === input.email))
+        return send(response, 400, {
+          code: "user_already_exists",
+          message: "Fixture user already exists",
+        });
+      const user = {
+        ...users[0],
+        id: randomUUID(),
+        email: input.email,
+        user_metadata: {},
+      };
+      users.push(user);
+      return send(response, 200, session(user));
+    }
+    if (url.pathname === "/auth/v1/resend" && request.method === "POST")
+      return send(response, 200, {});
     if (url.pathname === "/auth/v1/token" && request.method === "POST") {
       const input = await body(request);
       const user =
@@ -159,16 +178,29 @@ createServer(async (request, response) => {
       return send(response, 200, { ok: true });
     }
     if (url.pathname === "/rest/v1/rpc/is_admin")
-      return send(response, 200, false);
+      return send(
+        response,
+        200,
+        currentUser(request)?.email === "admin@example.test",
+      );
+    if (url.pathname === "/__test/profiles" && request.method === "GET")
+      return send(response, 200, tables.profiles);
     const table = url.pathname.split("/").at(-1);
     if (!url.pathname.startsWith("/rest/v1/") || !Object.hasOwn(tables, table))
       return send(response, 404, { message: "Test resource not found" });
     const user = currentUser(request);
-    if (table === "favorites" && !user)
+    if (["favorites", "profiles"].includes(table) && !user)
       return send(response, 401, {
         code: "42501",
         message: "Fixture session required",
       });
+    if (table === "profiles" && request.method === "POST") {
+      const input = await body(request);
+      if (input.id !== user.id) return send(response, 403, { code: "42501" });
+      if (!tables.profiles.some((p) => p.id === user.id))
+        tables.profiles.push(input);
+      return send(response, 201, []);
+    }
     if (table === "favorites" && request.method === "POST") {
       const input = await body(request);
       if (input.user_id !== user.id)
@@ -209,7 +241,9 @@ createServer(async (request, response) => {
       return send(response, 403, { code: "42501" });
     let rows = tables[table].filter(
       (row) =>
-        (table !== "favorites" || row.user_id === user.id) && matches(row),
+        (table !== "favorites" || row.user_id === user.id) &&
+        (table !== "profiles" || row.id === user.id) &&
+        matches(row),
     );
     const order = url.searchParams.get("order")?.split(".")[0];
     if (order)

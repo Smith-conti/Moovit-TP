@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BusFront } from "lucide-react";
+import { BusFront, MapPin, UserRound, FlaskConical } from "lucide-react";
+import { Navigation } from "@/components/layout/navigation";
 import "./globals.css";
 export const metadata: Metadata = {
   title: "Cusco Conecta | Tu ciudad, más cerca",
@@ -11,37 +12,63 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es">
+    <html lang="es" data-scroll-behavior="smooth">
       <body>
+        <a className="skip-link" href="#main-content">
+          Ir al contenido
+        </a>
         <header className="header">
-          <Link className="brand" href="/">
-            <span className="brand-icon">
-              <BusFront size={23} />
-            </span>
-            Cusco<span className="font-normal">Conecta</span>
-          </Link>
-          <nav aria-label="Navegación principal">
-            <Link href="/direcciones">Direcciones</Link>
-            <Link href="/paradas">Paradas</Link>
-            <Link href="/lineas">Líneas</Link>
-            <Link href="/favoritos">Favoritos</Link>
-          </nav>
-          <Link className="city" href="/favoritos">
-            Mi cuenta
-          </Link>
+          <div className="header-inner">
+            <Link className="brand" href="/">
+              <span className="brand-icon">
+                <BusFront size={23} />
+              </span>
+              <span>
+                Cusco<span className="brand-light">Conecta</span>
+                <small>LA CIUDAD, A TU ALCANCE</small>
+              </span>
+            </Link>
+            <Navigation />
+            <div className="header-tools">
+              <span className="city-pill">
+                <MapPin size={14} />
+                Cusco, Perú
+              </span>
+              <Link className="account-link" href="/favoritos">
+                <UserRound size={18} />
+                <span>Mi cuenta</span>
+              </Link>
+            </div>
+          </div>
         </header>
         <div className="demo-banner">
-          PROTOTIPO · Lugares de Cusco; servicios y horarios simulados, sin
-          operadores verificados.
+          <div>
+            <FlaskConical size={14} />
+            <strong>Modo prototipo</strong>
+            <span className="banner-divider" />
+            <span>
+              Lugares reales de Cusco. Servicios y horarios simulados.
+            </span>
+          </div>
         </div>
-        {children}
+        <div id="main-content" tabIndex={-1}>
+          {children}
+        </div>
         <footer>
-          Cusco Conecta · Prototipo independiente{" "}
-          <span>
-            Horarios diarios · America/Lima · Datos identificados según su
-            fuente
-          </span>
+          <div className="footer-brand">
+            <BusFront size={20} />
+            <strong>Cusco Conecta</strong>
+            <span>Una forma más simple de conectar con tu ciudad.</span>
+          </div>
+          <div className="footer-meta">
+            <span>
+              <MapPin size={13} />
+              Cusco, Perú · America/Lima
+            </span>
+            <span>Prototipo independiente · Sin operadores verificados</span>
+          </div>
         </footer>
+        <Navigation mobile />
       </body>
     </html>
   );

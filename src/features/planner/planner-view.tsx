@@ -1,8 +1,15 @@
 "use client";
-import dynamic from "next/dynamic";
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { MapPinned, Route as RouteIcon, Clock3 } from "lucide-react";
+import {
+  MapPinned,
+  Route as RouteIcon,
+  Clock3,
+  MapPin,
+  Search,
+  Heart,
+} from "lucide-react";
+import { MapPanel } from "@/components/maps/map-panel";
 import type { Network } from "@/domain/entities/network";
 import type { Journey } from "@/domain/routing/planner";
 import { Button } from "@/components/ui/button";
@@ -11,10 +18,6 @@ import { journeySteps } from "@/domain/services/journey-guide";
 import type { ServiceSnapshot } from "@/domain/services/transit";
 import { JourneyGuide } from "./journey-guide";
 import { AlertCenter } from "@/features/service/alert-center";
-const NetworkMap = dynamic(() => import("@/components/maps/network-map"), {
-  ssr: false,
-  loading: () => <div className="map-placeholder">Cargando mapa…</div>,
-});
 function localNow() {
   return new Intl.DateTimeFormat("sv-SE", {
     timeZone: "America/Lima",
@@ -59,12 +62,15 @@ export function PlannerView({
     [journeys, sort],
   );
   const journey = alternatives[selected] ?? null;
+  const [simulating, setSimulating] = useState(false);
   async function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setBusy(true);
+    setSimulating(false);
     setMessage("");
     setJourneys([]);
     setSelected(0);
+    setSort("arrival");
     const data = new FormData(event.currentTarget);
     try {
       const response = await fetch("/api/planner", {
@@ -89,25 +95,50 @@ export function PlannerView({
     }
   }
   return (
-    <main>
-      <p className="eyebrow">MUÉVETE POR CUSCO</p>
-      <h1>
-        Tu próximo viaje,
-        <br />
-        más sencillo.
-      </h1>
-      <p className="muted">
-        Encuentra cómo llegar, conoce tus paradas y conecta con la ciudad.
-      </p>
+    <main className="planner-page">
+      <div className="planner-hero">
+        <div>
+          <p className="eyebrow">MUÉVETE POR CUSCO</p>
+          <h1>
+            Tu próximo viaje,
+            <br />
+            <span>más sencillo.</span>
+          </h1>
+          <p className="muted">
+            Encuentra cómo llegar, conoce tus paradas y conecta con la ciudad.
+          </p>
+        </div>
+        <aside className="network-overview" aria-label="Resumen de la red">
+          <span>
+            <MapPin size={15} />
+            Cusco, Perú
+          </span>
+          <div className="network-stat">
+            <strong>{network?.lines.length ?? "—"}</strong>
+            <small>Conexiones</small>
+          </div>
+          <div className="network-stat">
+            <strong>{network?.stops.length ?? "—"}</strong>
+            <small>Puntos de interés</small>
+          </div>
+        </aside>
+      </div>
       <div className="workspace">
-        <section className="panel">
-          <h2 className="flex items-center gap-2">
-            <RouteIcon size={21} /> Planifica tu viaje
-          </h2>
+        <section className="panel planner-panel">
+          <div className="panel-heading">
+            <span>
+              <RouteIcon size={19} />
+            </span>
+            <div>
+              <h2>Planifica tu viaje</h2>
+              <small>Elige tu próximo destino</small>
+            </div>
+          </div>
           {network ? (
             <form onSubmit={submit}>
-              <div className="field">
+              <div className="field place-field">
                 <label htmlFor="origin">Origen</label>
+                <span className="place-dot" aria-hidden="true" />
                 <select id="origin" name="origin" required defaultValue="">
                   <option value="" disabled>
                     Elige un lugar de salida
@@ -132,8 +163,9 @@ export function PlannerView({
                     ))}
                 </select>
               </div>
-              <div className="field">
+              <div className="field place-field">
                 <label htmlFor="destination">Destino</label>
+                <span className="place-dot destination" aria-hidden="true" />
                 <select
                   id="destination"
                   name="destination"
@@ -160,13 +192,12 @@ export function PlannerView({
                   defaultValue={localNow()}
                 />
               </div>
-              <Button className="w-full" disabled={busy}>
+              <Button className="w-full planner-submit" disabled={busy}>
+                <Search size={17} aria-hidden="true" />
                 {busy ? "Buscando…" : "Buscar viaje"}
               </Button>
-              <Link
-                className="block text-sm underline text-teal-800 mt-4"
-                href="/favoritos"
-              >
+              <Link className="quick-link" href="/favoritos">
+                <Heart size={13} />
                 Acceder a mis favoritos
               </Link>
             </form>
@@ -179,7 +210,7 @@ export function PlannerView({
               Consulta el README.
             </div>
           )}
-          <p className="muted mt-5 text-sm flex gap-2">
+          <p className="form-note mt-5 flex gap-2">
             <Clock3 size={18} className="shrink-0" />
             Duración con horarios simulados. Consulta las próximas llegadas y su
             fuente en Paradas o Líneas.
@@ -209,7 +240,7 @@ export function PlannerView({
                       <button
                         key={i}
                         type="button"
-                        className={`stop-choice ${selected === i ? "selected" : ""}`}
+                        className={`stop-choice option-card ${selected === i ? "selected" : ""}`}
                         aria-pressed={selected === i}
                         onClick={() => setSelected(i)}
                       >
@@ -237,14 +268,16 @@ export function PlannerView({
                     ))}
                   </div>
                 </fieldset>
-                <h2>
-                  {Math.ceil(journey.durationSeconds / 60)} min ·{" "}
-                  {journey.transfers}{" "}
-                  {journey.transfers === 1 ? "transbordo" : "transbordos"}
-                </h2>
-                <p className="muted">
-                  Llegada estimada: {clock(journey.arrival)} · Incluye espera
-                </p>
+                <div className="journey-summary">
+                  <h2>
+                    {Math.ceil(journey.durationSeconds / 60)} min ·{" "}
+                    {journey.transfers}{" "}
+                    {journey.transfers === 1 ? "transbordo" : "transbordos"}
+                  </h2>
+                  <p className="muted">
+                    Llegada estimada: {clock(journey.arrival)} · Incluye espera
+                  </p>
+                </div>
                 {journey.legs.map((leg, i) => (
                   <div className="leg" key={i}>
                     <strong>
@@ -273,7 +306,7 @@ export function PlannerView({
                     </p>
                   </div>
                 ))}
-                <details className="mt-5" open>
+                <details className="mt-5">
                   <summary className="font-semibold cursor-pointer">
                     Indicaciones paso a paso
                   </summary>
@@ -291,18 +324,24 @@ export function PlannerView({
                     .join("|")}
                   network={network}
                   journey={journey}
+                  onSimulationChange={setSimulating}
                 />
               </section>
             )}
           </div>
         </section>
-        <section
-          className="map-shell"
-          aria-label="Mapa de lugares de Cusco e itinerario por calles"
-        >
-          {network ? (
-            <NetworkMap network={network} journey={journey} />
-          ) : (
+        {network ? (
+          <MapPanel
+            network={network}
+            journey={journey}
+            showStops={false}
+            simulating={simulating}
+          />
+        ) : (
+          <section
+            className="map-shell"
+            aria-label="Mapa de lugares de Cusco e itinerario por calles"
+          >
             <div className="map-placeholder">
               <MapPinned size={54} strokeWidth={1.3} />
               <h2 className="mt-5">La ciudad empieza aquí</h2>
@@ -311,8 +350,8 @@ export function PlannerView({
                 datos.
               </p>
             </div>
-          )}
-        </section>
+          </section>
+        )}
       </div>
       {network && service && (
         <AlertCenter
@@ -334,7 +373,7 @@ export function PlannerView({
           }
         />
       )}
-      <p className="muted text-sm mt-4">
+      <p className="muted journey-disclaimer mt-4">
         Lugares reales de Cusco. El trazado sigue calles de OpenStreetMap con
         perfil vehicular; no representa una ruta autorizada de transporte
         público. Los horarios son simulados y el acceso vial puede estar cerca

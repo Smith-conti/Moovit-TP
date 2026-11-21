@@ -127,7 +127,7 @@ test("RF-01 y RF-02: compara alternativas y acompaña abordajes, transbordos y d
   ).toBeVisible();
   const guide = page.getByRole("region", { name: "Acompañamiento de viaje" });
   await guide.getByRole("button", { name: "Simular recorrido" }).click();
-  await expect(guide.getByText("SIMULACIÓN MANUAL · NO USA GPS")).toBeVisible();
+  await expect(guide.getByText("SIMULACIÓN EN MAPA · NO USA GPS")).toBeVisible();
   await guide.getByRole("button", { name: "Abordar en simulación" }).click();
   for (let i = 0; i < 12; i++) {
     if (await guide.getByText(/Has llegado a .*Baja del vehículo/).count())

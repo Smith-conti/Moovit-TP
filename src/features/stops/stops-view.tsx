@@ -10,6 +10,8 @@ import { placeReference } from "@/lib/place-reference";
 import { useServiceFeed } from "@/features/service/use-service-feed";
 import { ServiceAlertPanel } from "@/features/service/alert-center";
 import { StopBoard } from "./stop-board";
+import { PageHeading } from "@/components/layout/page-heading";
+import { MapPin, LocateFixed, Search } from "lucide-react";
 export function StopsView({
   network,
   savedIds,
@@ -58,6 +60,11 @@ export function StopsView({
     () => (point && visible.length ? { ...network, stops: visible } : network),
     [network, point, visible],
   );
+  const [focusRevision, setFocusRevision] = useState(0);
+  function selectStop(id: string) {
+    setSelectedId(id);
+    setFocusRevision((value) => value + 1);
+  }
   function locate() {
     setGeoError("");
     if (!navigator.geolocation) {
@@ -75,7 +82,7 @@ export function StopsView({
         };
         setPoint(location);
         const closest = nearbyStops(network.stops, location, radius)[0];
-        if (closest) setSelectedId(closest.id);
+        if (closest) selectStop(closest.id);
         setLocating(false);
       },
       () => {
@@ -89,23 +96,41 @@ export function StopsView({
   }
   return (
     <main>
-      <p className="eyebrow">ENCUENTRA TU CONEXIÓN</p>
-      <h1>Paradas y lugares de Cusco</h1>
-      <p className="muted">
-        Puntos de referencia de la red de prueba; no son paraderos oficiales
-        verificados.
-      </p>
+      <PageHeading
+        eyebrow="ENCUENTRA TU CONEXIÓN"
+        title="Paradas y lugares de Cusco"
+        description="Explora los puntos de la red y consulta las próximas llegadas. Son lugares de referencia, no paraderos oficiales verificados."
+        icon="map"
+      >
+        <span className="metric-pill">
+          <MapPin size={18} />
+          <strong>{network.stops.length}</strong> puntos de referencia
+        </span>
+      </PageHeading>
       <div className="workspace stops-workspace">
         <section className="panel">
+          <div className="panel-heading">
+            <span>
+              <MapPin size={19} />
+            </span>
+            <div>
+              <h2>Encuentra tu parada</h2>
+              <small>Tu conexión empieza aquí</small>
+            </div>
+          </div>
           <label htmlFor="stop-search">Buscar parada</label>
-          <input
-            id="stop-search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Busca por nombre"
-          />
+          <div className="search-box">
+            <Search size={17} aria-hidden="true" />
+            <input
+              id="stop-search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Busca por nombre"
+            />
+          </div>
           <div className="flex flex-wrap gap-3 mt-4">
             <Button variant="outline" disabled={locating} onClick={locate}>
+              <LocateFixed size={15} aria-hidden="true" />
               {locating ? "Consultando…" : "Usar mi ubicación"}
             </Button>
             {point && (
@@ -146,7 +171,7 @@ export function StopsView({
               <li key={stop.id}>
                 <button
                   className={`stop-choice ${selectedId === stop.id ? "selected" : ""}`}
-                  onClick={() => setSelectedId(stop.id)}
+                  onClick={() => selectStop(stop.id)}
                   aria-pressed={selectedId === stop.id}
                 >
                   {stop.name}
@@ -168,28 +193,35 @@ export function StopsView({
         </section>
         <MapPanel
           network={mapNetwork}
-          onSelectStop={setSelectedId}
+          onSelectStop={selectStop}
+          focusRevision={focusRevision}
           selectedStopId={selectedId}
         />
       </div>
       {selected && (
         <section className="panel mt-6" aria-label="Detalle de parada">
           <div className="flex justify-between items-start gap-4 flex-wrap">
-            <div>
-              <h2>{selected.name}</h2>
-              <p className="muted">
-                {selected.latitude.toFixed(5)}, {selected.longitude.toFixed(5)}
-              </p>
-              {placeReference(selected) && (
-                <a
-                  href={placeReference(selected)!.osmUrl}
-                  className="text-teal-800 underline text-sm"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Fuente: OpenStreetMap
-                </a>
-              )}
+            <div className="stop-detail-title">
+              <span className="stop-detail-icon">
+                <MapPin size={22} />
+              </span>
+              <div>
+                <h2>{selected.name}</h2>
+                <p className="muted">
+                  {selected.latitude.toFixed(5)},{" "}
+                  {selected.longitude.toFixed(5)}
+                </p>
+                {placeReference(selected) && (
+                  <a
+                    href={placeReference(selected)!.osmUrl}
+                    className="text-teal-800 underline text-sm"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Fuente: OpenStreetMap
+                  </a>
+                )}
+              </div>
             </div>
             <FavoriteButton
               key={`${selected.id}:${savedIds.includes(selected.id)}`}

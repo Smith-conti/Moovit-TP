@@ -6,12 +6,19 @@ import { FavoriteButton } from "@/features/favorites/favorite-button";
 import { LogoutButton } from "@/features/auth/account-menu";
 import { serviceOrUnavailable } from "@/features/service/repository";
 import { AlertCenter } from "@/features/service/alert-center";
+import { PageHeading } from "@/components/layout/page-heading";
+import { Heart, MapPin, BusFront, LockKeyhole } from "lucide-react";
 export const dynamic = "force-dynamic";
 export default async function Favorites() {
   if (!isConfigured())
     return (
       <main>
-        <h1>Tus favoritos</h1>
+        <PageHeading
+          eyebrow="TU RED PERSONAL"
+          title="Tus favoritos"
+          description="Tus conexiones de siempre, listas para tu próximo viaje."
+          icon="heart"
+        />
         <p className="notice">
           Configura Supabase para habilitar las cuentas de usuario.
         </p>
@@ -24,16 +31,27 @@ export default async function Favorites() {
   if (!user)
     return (
       <main>
-        <h1>Tus favoritos</h1>
-        <p className="muted mb-6">
-          Inicia sesión para guardar tus líneas y paradas.
-        </p>
-        <Link
-          href="/login"
-          className="inline-block rounded-xl bg-teal-800 text-white px-5 py-3"
-        >
-          Iniciar sesión o crear cuenta
-        </Link>
+        <PageHeading
+          eyebrow="TU RED PERSONAL"
+          title="Tus favoritos"
+          description="Guarda los lugares y conexiones que más usas."
+          icon="heart"
+        />
+        <section className="panel empty-state">
+          <span className="empty-state-icon">
+            <LockKeyhole size={32} strokeWidth={1.4} />
+          </span>
+          <h2>Un espacio para tus próximos viajes</h2>
+          <p className="muted mb-6">
+            Inicia sesión para guardar tus líneas y paradas.
+          </p>
+          <Link
+            href="/login"
+            className="inline-block rounded-xl bg-teal-800 text-white px-5 py-3"
+          >
+            Iniciar sesión o crear cuenta
+          </Link>
+        </section>
       </main>
     );
   const [favorites, network, admin, service] = await Promise.all([
@@ -44,10 +62,24 @@ export default async function Favorites() {
   ]);
   return (
     <main>
-      <p className="eyebrow">TU RED PERSONAL</p>
-      <h1>Tus favoritos</h1>
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <p className="muted">Sesión iniciada como {user.email}</p>
+      <PageHeading
+        eyebrow="TU RED PERSONAL"
+        title="Tus favoritos"
+        description="Tus líneas y lugares de siempre, a un toque. Revisa sus horarios y mantente al tanto de sus avisos."
+        icon="heart"
+      >
+        <span className="metric-pill">
+          <Heart size={18} />
+          <strong>{favorites.length}</strong> guardados
+        </span>
+      </PageHeading>
+      <div className="account-strip">
+        <div className="account-identity">
+          <span className="account-avatar" aria-hidden="true">
+            {user.email?.[0]?.toUpperCase() ?? "C"}
+          </span>
+          <p className="muted">Sesión iniciada como {user.email}</p>
+        </div>
         <div className="flex items-center gap-4">
           {admin.data === true && (
             <Link href="/admin" className="text-teal-800 underline">
@@ -81,16 +113,22 @@ export default async function Favorites() {
         />
       )}
       {favorites.length === 0 ? (
-        <div className="notice mt-8">
-          Aún no tienes favoritos. Explora las{" "}
-          <Link className="underline" href="/lineas">
-            líneas
-          </Link>{" "}
-          o las{" "}
-          <Link className="underline" href="/paradas">
-            paradas
-          </Link>{" "}
-          y guarda las que más usas.
+        <div className="panel empty-state">
+          <span className="empty-state-icon">
+            <Heart size={36} strokeWidth={1.3} />
+          </span>
+          <h2>Tu próxima conexión empieza aquí</h2>
+          <p className="muted">
+            Aún no tienes favoritos. Explora las{" "}
+            <Link className="underline" href="/lineas">
+              líneas
+            </Link>{" "}
+            o las{" "}
+            <Link className="underline" href="/paradas">
+              paradas
+            </Link>{" "}
+            y guarda las que más usas.
+          </p>
         </div>
       ) : (
         <div className="grid-cards">
@@ -100,7 +138,12 @@ export default async function Favorites() {
               ? network.lines.find((l) => l.id === f.line_id)
               : network.stops.find((s) => s.id === f.stop_id);
             return (
-              <article className="panel" key={f.id}>
+              <article className="panel favorite-card" key={f.id}>
+                {isLine ? (
+                  <BusFront size={25} strokeWidth={1.5} />
+                ) : (
+                  <MapPin size={25} strokeWidth={1.5} />
+                )}
                 <p className="eyebrow mb-3">{isLine ? "LÍNEA" : "PARADA"}</p>
                 <h2>{target?.name ?? "Registro no disponible"}</h2>
                 {isLine && (

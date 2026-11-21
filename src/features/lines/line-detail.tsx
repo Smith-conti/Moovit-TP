@@ -8,6 +8,8 @@ import { FavoriteButton } from "@/features/favorites/favorite-button";
 import { StopBoard } from "@/features/stops/stop-board";
 import { useServiceFeed } from "@/features/service/use-service-feed";
 import { ServiceAlertPanel } from "@/features/service/alert-center";
+import { PageHeading } from "@/components/layout/page-heading";
+import { BusFront } from "lucide-react";
 export function LineDetailView({
   network,
   lineId,
@@ -41,22 +43,30 @@ export function LineDetailView({
     : (sequence[0]?.stop_id ?? "");
   return (
     <main>
-      <span className="line-code" style={{ background: line.color }}>
-        {line.code}
-      </span>
-      <h1>{line.name}</h1>
-      <p className="muted">
-        Horarios programados simulados, todos los días. Hora de Lima. No
-        representan un servicio de operador verificado.
-      </p>
-      <FavoriteButton
-        key={`${lineId}:${saved}`}
-        kind="line"
-        targetId={lineId}
-        saved={saved}
-      />
+      <PageHeading
+        eyebrow={`CONOCE TU RECORRIDO · ${line.code}`}
+        title={line.name}
+        description="Explora el recorrido en cada sentido y consulta el horario de tu parada. Los servicios y horarios de esta red son simulados."
+        icon="lines"
+      >
+        <FavoriteButton
+          key={`${lineId}:${saved}`}
+          kind="line"
+          targetId={lineId}
+          saved={saved}
+        />
+      </PageHeading>
       <div className="workspace">
         <section className="panel">
+          <div className="panel-heading">
+            <span>
+              <BusFront size={19} />
+            </span>
+            <div>
+              <h2>Tu línea, paso a paso</h2>
+              <small>Selecciona un sentido y una parada</small>
+            </div>
+          </div>
           <label htmlFor="line-direction">Sentido del recorrido</label>
           <select
             id="line-direction"

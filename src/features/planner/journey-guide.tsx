@@ -15,9 +15,11 @@ import { notify, requestNotifications } from "@/lib/browser-notifications";
 export function JourneyGuide({
   network,
   journey,
+  onSimulationChange,
 }: {
   network: Network;
   journey: Journey;
+  onSimulationChange?: (active: boolean) => void;
 }) {
   const [mode, setMode] = useState<"off" | "gps" | "simulation">("off"),
     [state, setState] = useState<GuideState>(initialGuide),
@@ -38,6 +40,7 @@ export function JourneyGuide({
     },
     [],
   );
+  useEffect(() => () => onSimulationChange?.(false), [onSimulationChange]);
   function update(next: GuideState) {
     if (next === progress.current) return;
     progress.current = next;
@@ -57,6 +60,7 @@ export function JourneyGuide({
     setState(initialGuide);
     setMessage(guideMessage(network, journey, initialGuide));
     setMode(nextMode);
+    onSimulationChange?.(nextMode === "simulation");
     if (nextMode === "gps") {
       if (!navigator.geolocation) {
         setMessage(
@@ -127,9 +131,16 @@ export function JourneyGuide({
         <>
           <p className="eyebrow mt-4">
             {mode === "simulation"
-              ? "SIMULACIÓN MANUAL · NO USA GPS"
+              ? "SIMULACIÓN EN MAPA · NO USA GPS"
               : "SEGUIMIENTO CON GPS"}
           </p>
+          {mode === "simulation" && (
+            <p className="text-sm mt-3">
+              El vehículo avanza automáticamente en el mapa. Puedes pausar o
+              reiniciar la animación allí. Los botones de abajo permiten ensayar
+              los avisos de abordaje y transbordo.
+            </p>
+          )}
           <p role="status" className="notice mt-3">
             {message}
           </p>
@@ -159,6 +170,7 @@ export function JourneyGuide({
               onClick={() => {
                 stopWatch();
                 setMode("off");
+                onSimulationChange?.(false);
                 setMessage("Acompañamiento finalizado.");
               }}
             >

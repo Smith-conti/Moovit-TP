@@ -145,7 +145,7 @@ export function AdminPanel({ network }: { network: Network }) {
   return (
     <>
       <section className="panel mt-6">
-        <div className="flex flex-wrap items-end gap-4">
+        <div className="admin-toolbar flex flex-wrap items-end gap-4">
           <div>
             <label htmlFor="entity">Sección</label>
             <select
