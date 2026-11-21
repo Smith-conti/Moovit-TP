@@ -1,0 +1,114 @@
+"use client";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { Button } from "@/components/ui/button";
+export function AuthForm({
+  configured,
+  confirmationError,
+  presentation,
+}: {
+  configured: boolean;
+  confirmationError: boolean;
+  presentation?: { email: string; password: string };
+}) {
+  const [signup, setSignup] = useState(false),
+    [busy, setBusy] = useState(false),
+    [message, setMessage] = useState(
+      confirmationError
+        ? "El enlace de confirmación es inválido o ha vencido. Solicita un nuevo registro o intenta iniciar sesión."
+        : "",
+    );
+  const router = useRouter();
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setBusy(true);
+    setMessage("");
+    const form = new FormData(e.currentTarget);
+    try {
+      const response = await fetch("/api/auth", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: signup ? "signup" : "login",
+          email: form.get("email"),
+          password: form.get("password"),
+        }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      if (data.confirmationRequired) {
+        setMessage(
+          "Revisa tu correo para confirmar la cuenta. Si ya tienes una cuenta, inicia sesión.",
+        );
+      } else {
+        router.push("/favoritos");
+        router.refresh();
+      }
+    } catch (error) {
+      setMessage(
+        error instanceof Error ? error.message : "No se pudo conectar.",
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="panel max-w-md mx-auto">
+      <h1 className="!text-3xl">
+        {signup ? "Crea tu cuenta" : "Bienvenido de nuevo"}
+      </h1>
+      <p className="muted mb-6">
+        Guarda tus líneas y paradas para encontrarlas fácilmente.
+      </p>
+      {!configured && (
+        <p className="notice mb-5">
+          Configura Supabase para habilitar el acceso.
+        </p>
+      )}
+      <form key={signup ? "signup" : "login"} onSubmit={submit}>
+        <div className="field">
+          <label htmlFor="email">Correo electrónico</label>
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autoComplete={signup ? "email" : "username"}
+            defaultValue={signup ? "" : (presentation?.email ?? "")}
+            required
+            maxLength={254}
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="password">Contraseña</label>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autoComplete={signup ? "new-password" : "current-password"}
+            defaultValue={signup ? "" : (presentation?.password ?? "")}
+            minLength={8}
+            maxLength={128}
+            required
+          />
+        </div>
+        <Button disabled={busy || !configured} className="w-full">
+          {busy ? "Procesando…" : signup ? "Crear cuenta" : "Iniciar sesión"}
+        </Button>
+      </form>
+      <p role="status" className="mt-4 text-sm">
+        {message}
+      </p>
+      <button
+        type="button"
+        className="mt-5 text-teal-800 underline"
+        disabled={busy}
+        onClick={() => {
+          setSignup(!signup);
+          setMessage("");
+        }}
+      >
+        {signup ? "Ya tengo una cuenta" : "Crear una cuenta"}
+      </button>
+    </section>
+  );
+}

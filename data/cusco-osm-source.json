@@ -1,0 +1,2123 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-21T02:07:43Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 440521664,
+      "lat": -13.5204067,
+      "lon": -71.983235,
+      "tags": {
+        "bench": "no",
+        "bin": "no",
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "San Pedro",
+        "public_transport": "platform",
+        "shelter": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 801679696,
+      "lat": -13.5207975,
+      "lon": -71.9835197,
+      "tags": {
+        "amenity": "place_of_worship",
+        "check_date": "2023-08-04",
+        "denomination": "roman_catholic",
+        "name": "San Pedro",
+        "religion": "christian",
+        "wikidata": "Q25893292"
+      }
+    },
+    {
+      "type": "node",
+      "id": 803941090,
+      "lat": -13.5202622,
+      "lon": -71.9751405,
+      "tags": {
+        "addr:postcode": "08000",
+        "addr:street": "Santo Domingo",
+        "alt_name": "Koricancha;Qoricancha;Qorikancha",
+        "check_date": "2026-09-24",
+        "historic": "ruins",
+        "int_name": "Coricancha",
+        "loc_name": "The Golden Temple",
+        "name": "Qorikancha",
+        "name:zh": "太陽神殿",
+        "old_name": "Intikancha;Intiwasi",
+        "payment:cards": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "no",
+        "payment:debit_cards": "no",
+        "phone": "+51 84 249176",
+        "tourism": "museum",
+        "wheelchair": "limited",
+        "wikidata": "Q817594",
+        "wikipedia": "es:Coricancha",
+        "wikipedia:qu": "Qurikancha"
+      }
+    },
+    {
+      "type": "node",
+      "id": 874430122,
+      "lat": -13.5153645,
+      "lon": -71.9786579,
+      "tags": {
+        "addr:city": "Cusco",
+        "addr:district": "Cusco",
+        "addr:full": "Parque Tricentenario S/n",
+        "addr:province": "Cusco",
+        "addr:street": "Resbalosa",
+        "addr:subdistrict": "Cusco",
+        "amenity": "school",
+        "check_date": "2025-03-28",
+        "ele": "3400",
+        "isced:level": "1;2",
+        "name": "Institución Educativa 51015 San Francisco de Borja",
+        "note": "Ubicacion_web_med (local)",
+        "ref": "0206136;0579151",
+        "source": "minedu.gob.pe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3225889764,
+      "lat": -13.5187235,
+      "lon": -71.980881,
+      "tags": {
+        "bench": "yes",
+        "bin": "no",
+        "highway": "bus_stop",
+        "lit": "no",
+        "name": "Paradero San Francisco",
+        "name:signed": "no",
+        "shelter": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3225934898,
+      "lat": -13.5194058,
+      "lon": -71.973511,
+      "tags": {
+        "bench": "yes",
+        "bin": "no",
+        "bus": "yes",
+        "highway": "bus_stop",
+        "name": "Limaqpampa",
+        "public_transport": "platform",
+        "shelter": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 3225934899,
+      "lat": -13.5198029,
+      "lon": -71.9733983,
+      "tags": {
+        "bench": "yes",
+        "bin": "no",
+        "bus": "yes",
+        "highway": "bus_stop",
+        "lit": "no",
+        "name": "Limaqpampa",
+        "public_transport": "platform",
+        "shelter": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4354152352,
+      "lat": -13.5185442,
+      "lon": -71.9812887,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "obelisk",
+        "name": "Plaza de San Francisco",
+        "name:es": "Plaza de San Francisco"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4413841689,
+      "lat": -13.5209989,
+      "lon": -71.9840826,
+      "tags": {
+        "addr:housenumber": "707",
+        "addr:postcode": "08002",
+        "addr:street": "San Pedro",
+        "indoor_seating": "yes",
+        "name": "San Pedro",
+        "name:es": "San Pedro",
+        "opening_hours": "Mo-Sa 08:00-22:00",
+        "outdoor_seating": "no",
+        "shop": "bakery"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4642751990,
+      "lat": -13.5209535,
+      "lon": -71.975852,
+      "tags": {
+        "addr:street": "Avenida El Sol",
+        "check_date": "2026-09-24",
+        "description": "Se ubica en el sótano de la explanada del Qoricancha",
+        "fee": "yes",
+        "level": "-1",
+        "museum": "history",
+        "name": "Museo de Sitio Qorikancha",
+        "opening_hours": "Mo-Sa, PH 08:00-17:00; Su 14:00-16:00",
+        "operator": "Municipalidad Provincial de Cusco",
+        "tourism": "museum",
+        "website": "https://www.cuscoperu.com/es/viajes/cusco/museos/museo-de-sitio-qorikancha/",
+        "wheelchair": "no"
+      }
+    },
+    {
+      "type": "node",
+      "id": 4888358867,
+      "lat": -13.5197672,
+      "lon": -71.9836761,
+      "tags": {
+        "check_date": "2022-12-08",
+        "internet_access": "wlan",
+        "internet_access:fee": "customers",
+        "name": "Casa San Pedro",
+        "reservation": "yes",
+        "tourism": "hostel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5361600160,
+      "lat": -13.5141896,
+      "lon": -71.978396,
+      "tags": {
+        "addr:district": "Cusco",
+        "addr:full": "Calle Wuaynapata 331",
+        "addr:province": "Cusco",
+        "addr:subdistrict": "Cusco",
+        "amenity": "school",
+        "check_date": "2025-03-28",
+        "ele": "3400",
+        "isced:level": "1",
+        "name": "Institución Educativa San Francisco De Asis",
+        "note": "Ubicacion_web_med (local)",
+        "ref": "0671503",
+        "source": "minedu.gob.pe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5583176282,
+      "lat": -13.5343,
+      "lon": -71.9849,
+      "tags": {
+        "addr:district": "Santiago",
+        "addr:full": "Calle Jose Carlos Mariategui",
+        "addr:province": "Cusco",
+        "addr:subdistrict": "Santiago",
+        "amenity": "kindergarten",
+        "ele": "3412",
+        "fixme": "Ubicar el POI en el lugar que corresponde",
+        "isced:level": "0",
+        "name": "Institución educativa inicial Cecilia Tupac Amaru",
+        "note": "Ubicacion_web (local)",
+        "ref": "1201680",
+        "source": "minedu.gob.pe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5583176286,
+      "lat": -13.5342791,
+      "lon": -71.9848993,
+      "tags": {
+        "addr:district": "Santiago",
+        "addr:full": "Calle Jose Carlos Mariategui",
+        "addr:province": "Cusco",
+        "addr:subdistrict": "Santiago",
+        "amenity": "school",
+        "ele": "3412",
+        "isced:level": "1;2",
+        "name": "Institución Educativa 50723 Cecilia Tupac Amaru",
+        "note": "Ubicacion_web (local)",
+        "ref": "0205013;1386226",
+        "source": "minedu.gob.pe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5583182283,
+      "lat": -13.5182974,
+      "lon": -71.9833954,
+      "tags": {
+        "addr:city": "Cusco",
+        "addr:district": "Cusco",
+        "addr:full": "Calle Nueva Baja 483",
+        "addr:housenumber": "483",
+        "addr:province": "Cusco",
+        "addr:street": "Nueva Baja",
+        "addr:subdistrict": "Cusco",
+        "amenity": "school",
+        "ele": "3400",
+        "isced:level": "1;2",
+        "name": "Institución Educativa San Francisco De Asis",
+        "note": "Ubicacion_web (local)",
+        "ref": "0818096;0236711",
+        "source": "minedu.gob.pe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5583182290,
+      "lat": -13.5182687,
+      "lon": -71.9833473,
+      "tags": {
+        "addr:city": "Cusco",
+        "addr:district": "Cusco",
+        "addr:full": "Calle Nueva Baja 483",
+        "addr:housenumber": "483",
+        "addr:province": "Cusco",
+        "addr:street": "Nueva Baja",
+        "addr:subdistrict": "Cusco",
+        "amenity": "kindergarten",
+        "check_date": "2023-08-02",
+        "ele": "3400",
+        "fixme": "Ubicar el POI en el lugar que corresponde",
+        "isced:level": "0",
+        "name": "Institución educativa inicial San Francisco De Asis",
+        "note": "Ubicacion_web (local)",
+        "ref": "1060698",
+        "source": "minedu.gob.pe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5583199472,
+      "lat": -13.5256,
+      "lon": -71.9812,
+      "tags": {
+        "addr:district": "Santiago",
+        "addr:full": "Calle Jerusalen S/n",
+        "addr:province": "Cusco",
+        "addr:subdistrict": "Santiago",
+        "amenity": "school",
+        "ele": "3412",
+        "isced:level": "1;2",
+        "name": "Institución Educativa 51006 Tupac Amaru",
+        "note": "Ubicacion_web_med (local)",
+        "ref": "0205989;1370378",
+        "source": "minedu.gob.pe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5583227536,
+      "lat": -13.5243,
+      "lon": -71.955,
+      "tags": {
+        "addr:district": "Cusco",
+        "addr:full": "Avenida De La Cultura S/n",
+        "addr:province": "Cusco",
+        "addr:subdistrict": "Cusco",
+        "amenity": "kindergarten",
+        "check_date": "2025-07-25",
+        "ele": "3400",
+        "fixme": "Ubicar el POI en el lugar que corresponde",
+        "isced:level": "0",
+        "name": "Institución educativa inicial Hospital Regional",
+        "note": "Ubicacion_web (local)",
+        "ref": "0927293",
+        "source": "minedu.gob.pe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 5588621041,
+      "lat": -13.5386065,
+      "lon": -71.937901,
+      "tags": {
+        "addr:district": "Wanchaq",
+        "addr:full": "Avenida Huascar 140",
+        "addr:province": "Cusco",
+        "addr:subdistrict": "Huanchac",
+        "amenity": "school",
+        "check_date": "2024-06-06",
+        "ele": "3362",
+        "isced:level": "2",
+        "name": "Institución Educativa San Francisco Javier",
+        "note": "Ubicacion_web_med (local)",
+        "ref": "1268820",
+        "source": "minedu.gob.pe"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6095477220,
+      "lat": -13.5184251,
+      "lon": -71.9820721,
+      "tags": {
+        "addr:city": "Cusco",
+        "addr:street": "Plazoleta San Francisco",
+        "fax": "+51 84 228272",
+        "fee": "yes",
+        "name": "Museo del Convento de San Francisco",
+        "opening_hours": "Mo-Su 09:00-17:30",
+        "operator": "Comunidad Franciscana",
+        "operator:type": "religious",
+        "tourism": "museum"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6266294785,
+      "lat": -13.5167674,
+      "lon": -71.9787787,
+      "tags": {
+        "designation": "Plaza de Armas del Cusco",
+        "name": "Plaza de Armas",
+        "tourism": "attraction",
+        "wheelchair": "limited",
+        "wikidata": "Q9060929"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6567959087,
+      "lat": -13.5317467,
+      "lon": -71.9684199,
+      "tags": {
+        "artwork_type": "statue",
+        "historic": "memorial",
+        "inscription": "TEOSI MUYU,  PACHAKUTEQ INKA YUPANKIMAN",
+        "memorial": "statue",
+        "name": "Monumento al Inca Pachacutec",
+        "name:en": "Monument to Inka Pachacutec",
+        "panoramax": "bd4a966a-5ecb-4297-a660-6d6ecebda626",
+        "panoramax:0": "5ea34f52-3668-4bb4-86c4-e7cd05e45420",
+        "tourism": "artwork"
+      }
+    },
+    {
+      "type": "node",
+      "id": 6867563823,
+      "lat": -13.5195832,
+      "lon": -71.9918531,
+      "tags": {
+        "addr:street": "Calle los Incas",
+        "amenity": "doctors",
+        "name": "San Pedro Cusco",
+        "operator": "Gobierno Regional",
+        "phone": "+51 84 231771",
+        "ref:category": "I-2",
+        "ref:microred": "9",
+        "ref:red": "2"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7178193012,
+      "lat": -13.5216139,
+      "lon": -71.9836973,
+      "tags": {
+        "name": "San Pedro",
+        "public_transport": "station",
+        "railway": "station",
+        "train": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9177057940,
+      "lat": -13.5227589,
+      "lon": -71.966412,
+      "tags": {
+        "historic": "memorial",
+        "memorial": "statue",
+        "name": "Túpac Amaru"
+      }
+    },
+    {
+      "type": "node",
+      "id": 9396003957,
+      "lat": -13.5200081,
+      "lon": -71.9752765,
+      "tags": {
+        "charge": "20 PEN",
+        "check_date": "2026-09-24",
+        "name": "Qorikancha",
+        "payment:cards": "no",
+        "payment:cash": "yes",
+        "payment:credit_cards": "no",
+        "payment:debit_cards": "no",
+        "shop": "ticket"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12479545601,
+      "lat": -13.5348979,
+      "lon": -71.9653603,
+      "tags": {
+        "amenity": "bus_station",
+        "name": "Terminal terrestre"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12525269733,
+      "lat": -13.5209233,
+      "lon": -71.9833821,
+      "tags": {
+        "name": "Hotel Monasterio San Pedro",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12525275563,
+      "lat": -13.5212394,
+      "lon": -71.9846847,
+      "tags": {
+        "name": "Estancia San Pedro",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 12778561801,
+      "lat": -13.5300647,
+      "lon": -71.9551452,
+      "tags": {
+        "addr:housenumber": "S-6",
+        "addr:street": "Avenida Túpac Amaru",
+        "name": "San Francisco Cusco Hotel",
+        "tourism": "hotel"
+      }
+    },
+    {
+      "type": "node",
+      "id": 13735343628,
+      "lat": -13.5212008,
+      "lon": -71.9831471,
+      "tags": {
+        "amenity": "toilets",
+        "fee": "no",
+        "name": "Estación San Pedro"
+      }
+    },
+    {
+      "type": "way",
+      "id": 4819169,
+      "center": {
+        "lat": -13.5305083,
+        "lon": -71.967572
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "1",
+        "name": "Avenida Túpac Amaru",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 4819172,
+      "center": {
+        "lat": -13.5195253,
+        "lon": -71.973471
+      },
+      "tags": {
+        "cycleway:right": "shared_lane",
+        "highway": "primary",
+        "maxspeed": "30",
+        "name": "Limacpampa Grande",
+        "name:qu": "Hathun Rimaqpanpa",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 4819218,
+      "center": {
+        "lat": -13.5310571,
+        "lon": -71.9481832
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "50",
+        "name": "Prolongación Avenida Túpac Amaru",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 4820179,
+      "center": {
+        "lat": -13.5184663,
+        "lon": -71.9810448
+      },
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "20",
+        "name": "Plaza San Francisco",
+        "oneway": "yes",
+        "surface": "sett"
+      }
+    },
+    {
+      "type": "way",
+      "id": 4821206,
+      "center": {
+        "lat": -13.5297055,
+        "lon": -71.9569609
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "name": "Avenida Túpac Amaru",
+        "name:etymology:wikidata": "Q296269",
+        "oneway": "yes",
+        "ref": "PE-28G",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 4821211,
+      "center": {
+        "lat": -13.524781,
+        "lon": -71.9678838
+      },
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "40",
+        "name": "Avenida Pachacútec",
+        "name:etymology:wikidata": "Q213758",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 4821350,
+      "center": {
+        "lat": -13.5290009,
+        "lon": -71.9834886
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Avenida Túpac Amaru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 4823442,
+      "center": {
+        "lat": -13.5366681,
+        "lon": -71.970806
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Calle Pachacutec"
+      }
+    },
+    {
+      "type": "way",
+      "id": 23949833,
+      "center": {
+        "lat": -13.5211426,
+        "lon": -71.9832358
+      },
+      "tags": {
+        "building": "train_station",
+        "name": "Estación San Pedro"
+      }
+    },
+    {
+      "type": "way",
+      "id": 24025790,
+      "center": {
+        "lat": -13.5170891,
+        "lon": -71.9802023
+      },
+      "tags": {
+        "name": "Plaza Regocijo",
+        "name:es": "Plaza Regocijo",
+        "name:qu": "Plaza Kusipata",
+        "name_alt": "Plaza Kusipata",
+        "place": "square",
+        "wikidata": "Q49326505"
+      }
+    },
+    {
+      "type": "way",
+      "id": 24025873,
+      "center": {
+        "lat": -13.5185054,
+        "lon": -71.9813643
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Plaza San Francisco"
+      }
+    },
+    {
+      "type": "way",
+      "id": 66325356,
+      "center": {
+        "lat": -13.519463,
+        "lon": -71.9745539
+      },
+      "tags": {
+        "name": "Limacpampa Chico",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 66325451,
+      "center": {
+        "lat": -13.5211485,
+        "lon": -71.982513
+      },
+      "tags": {
+        "addr:city": "Cusco",
+        "addr:housenumber": "477",
+        "addr:postcode": "08002",
+        "addr:street": "Calle Túpac Amaru",
+        "amenity": "marketplace",
+        "building": "yes",
+        "height": "8",
+        "name": "Mercado de San Pedro",
+        "name:en": "San Pedro Market",
+        "name:es": "Mercado de San Pedro",
+        "name:ko": "산페드로 중앙시장",
+        "opening_hours": "Mo-Su 06:00-18:00",
+        "wikidata": "Q26213804"
+      }
+    },
+    {
+      "type": "way",
+      "id": 68629618,
+      "center": {
+        "lat": -13.5182858,
+        "lon": -71.9821019
+      },
+      "tags": {
+        "amenity": "place_of_worship",
+        "building": "yes",
+        "check_date": "2023-08-02",
+        "denomination": "roman_catholic",
+        "name": "San Francisco de Asís",
+        "religion": "christian",
+        "wikidata": "Q65951354"
+      }
+    },
+    {
+      "type": "way",
+      "id": 79095450,
+      "center": {
+        "lat": -13.5242413,
+        "lon": -71.9722377
+      },
+      "tags": {
+        "highway": "tertiary",
+        "maxspeed": "40",
+        "name": "Avenida Pachacútec",
+        "name:etymology:wikidata": "Q213758",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 79095452,
+      "center": {
+        "lat": -13.5246563,
+        "lon": -71.9687871
+      },
+      "tags": {
+        "alt_name": "Pachacutec",
+        "highway": "secondary",
+        "name": "Avenida Pachacútec",
+        "name:etymology:wikidata": "Q213758",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 82315371,
+      "center": {
+        "lat": -13.5303487,
+        "lon": -71.967389
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "1",
+        "maxspeed": "40",
+        "name": "Avenida Túpac Amaru",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "width": "7.5"
+      }
+    },
+    {
+      "type": "way",
+      "id": 82315373,
+      "center": {
+        "lat": -13.524435,
+        "lon": -71.9704046
+      },
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "40",
+        "name": "Avenida Pachacútec",
+        "name:etymology:wikidata": "Q213758",
+        "oneway": "yes",
+        "surface": "concrete:plates"
+      }
+    },
+    {
+      "type": "way",
+      "id": 82315382,
+      "center": {
+        "lat": -13.5194197,
+        "lon": -71.9736994
+      },
+      "tags": {
+        "cycleway:right": "shared_lane",
+        "highway": "primary",
+        "maxspeed": "30",
+        "name": "Limacpampa Grande",
+        "name:qu": "Hathun Rimaqpanpa",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 82315408,
+      "center": {
+        "lat": -13.5197433,
+        "lon": -71.9736551
+      },
+      "tags": {
+        "cycleway:right": "shared_lane",
+        "foot": "no",
+        "highway": "primary",
+        "maxspeed": "30",
+        "name": "Limacpampa Grande",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 82315421,
+      "center": {
+        "lat": -13.5196906,
+        "lon": -71.9733912
+      },
+      "tags": {
+        "cycleway:right": "shared_lane",
+        "foot": "no",
+        "highway": "primary",
+        "maxspeed": "30",
+        "name": "Limacpampa Grande",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 82995385,
+      "center": {
+        "lat": -13.5179383,
+        "lon": -71.9817193
+      },
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "20",
+        "name": "Plaza San Francisco",
+        "oneway": "yes",
+        "surface": "sett",
+        "width": "2"
+      }
+    },
+    {
+      "type": "way",
+      "id": 82995386,
+      "center": {
+        "lat": -13.5182348,
+        "lon": -71.9815801
+      },
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "20",
+        "name": "Plaza San Francisco",
+        "oneway": "yes",
+        "surface": "sett",
+        "width": "6"
+      }
+    },
+    {
+      "type": "way",
+      "id": 82995964,
+      "center": {
+        "lat": -13.517961,
+        "lon": -71.9813166
+      },
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "30",
+        "name": "Plaza San Francisco",
+        "surface": "sett"
+      }
+    },
+    {
+      "type": "way",
+      "id": 82998457,
+      "center": {
+        "lat": -13.5241838,
+        "lon": -71.966464
+      },
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "name": "Pasaje Diego Cristobal Tupac Amaru",
+        "oneway": "no",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 85754205,
+      "center": {
+        "lat": -13.5317429,
+        "lon": -71.9682352
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Plaza Pachacutec"
+      }
+    },
+    {
+      "type": "way",
+      "id": 86381519,
+      "center": {
+        "lat": -13.5307226,
+        "lon": -71.9533742
+      },
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "40",
+        "name": "Avenida Túpac Amaru",
+        "name:etymology:wikidata": "Q296269",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 86700228,
+      "center": {
+        "lat": -13.5301624,
+        "lon": -71.9654766
+      },
+      "tags": {
+        "highway": "secondary",
+        "name": "Avenida Túpac Amaru",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 86700251,
+      "center": {
+        "lat": -13.5292752,
+        "lon": -71.9621889
+      },
+      "tags": {
+        "highway": "secondary",
+        "maxspeed": "40",
+        "name": "Avenida Túpac Amaru",
+        "name:etymology:wikidata": "Q296269",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 87053288,
+      "center": {
+        "lat": -13.5208296,
+        "lon": -71.9838815
+      },
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "30",
+        "name": "San Pedro",
+        "sidewalk": "both",
+        "surface": "sett"
+      }
+    },
+    {
+      "type": "way",
+      "id": 87222363,
+      "center": {
+        "lat": -13.5228999,
+        "lon": -71.9660498
+      },
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "30",
+        "name": "Avenida Diego Cristóbal Túpac Amaru",
+        "name:etymology:wikidata": "Q5806014",
+        "oneway": "yes",
+        "sidewalk": "both",
+        "sidewalk:both:surface": "concrete",
+        "smoothness": "good",
+        "surface": "asphalt",
+        "width": "12"
+      }
+    },
+    {
+      "type": "way",
+      "id": 224678764,
+      "center": {
+        "lat": -13.5217441,
+        "lon": -71.9586984
+      },
+      "tags": {
+        "addr:city": "Cusco",
+        "addr:housenumber": "733",
+        "addr:street": "Avenida de la Cultura",
+        "amenity": "university",
+        "check_date": "2024-11-17",
+        "name": "Universidad Nacional de San Antonio Abad del Cusco",
+        "phone": "+51 84 604100",
+        "short_name": "UNSAAC",
+        "website": "https://www.unsaac.edu.pe/",
+        "wheelchair": "yes",
+        "wikidata": "Q916367",
+        "wikipedia": "es:Universidad Nacional de San Antonio Abad del Cusco"
+      }
+    },
+    {
+      "type": "way",
+      "id": 259042158,
+      "center": {
+        "lat": -13.5296148,
+        "lon": -71.9579389
+      },
+      "tags": {
+        "highway": "secondary",
+        "lane_markings": "no",
+        "maxspeed": "50",
+        "name": "Avenida Túpac Amaru",
+        "name:etymology:wikidata": "Q296269",
+        "oneway": "yes",
+        "ref": "PE-28G",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 259042226,
+      "center": {
+        "lat": -13.5311746,
+        "lon": -71.950422
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "name": "Avenida Túpac Amaru",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 259042337,
+      "center": {
+        "lat": -13.5311294,
+        "lon": -71.9481363
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "50",
+        "name": "Prolongación Avenida Túpac Amaru",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 267926173,
+      "center": {
+        "lat": -13.5171511,
+        "lon": -71.980438
+      },
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "30",
+        "name": "Plaza Regocijo",
+        "oneway": "yes",
+        "sidewalk": "both",
+        "surface": "sett",
+        "width": "8"
+      }
+    },
+    {
+      "type": "way",
+      "id": 316471149,
+      "center": {
+        "lat": -13.5218677,
+        "lon": -71.981689
+      },
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "30",
+        "name": "Calle Túpac Amaru",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 319188892,
+      "center": {
+        "lat": -13.5346044,
+        "lon": -71.9657364
+      },
+      "tags": {
+        "amenity": "bus_station",
+        "bus": "yes",
+        "name": "Terminal Terrestre de Cusco",
+        "name:es": "Terminal Terrestre de Cusco",
+        "public_transport": "station",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "way",
+      "id": 319328205,
+      "center": {
+        "lat": -13.5310266,
+        "lon": -71.9514944
+      },
+      "tags": {
+        "bicycle": "no",
+        "bridge": "yes",
+        "foot": "no",
+        "highway": "secondary",
+        "horse": "no",
+        "lanes": "1",
+        "layer": "1",
+        "maxspeed": "40",
+        "name": "Avenida Túpac Amaru",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "paved"
+      }
+    },
+    {
+      "type": "way",
+      "id": 319328209,
+      "center": {
+        "lat": -13.531217,
+        "lon": -71.950372
+      },
+      "tags": {
+        "highway": "secondary",
+        "name": "Avenida Túpac Amaru",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 331007838,
+      "center": {
+        "lat": -13.5238082,
+        "lon": -71.9663638
+      },
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "name": "Pasaje Diego Cristobal Tupac Amaru",
+        "oneway": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 332951020,
+      "center": {
+        "lat": -13.5311054,
+        "lon": -71.9516576
+      },
+      "tags": {
+        "highway": "residential",
+        "lane_markings": "no",
+        "maxspeed": "40",
+        "name": "Avenida Túpac Amaru",
+        "oneway": "yes",
+        "sidewalk": "both",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 367131047,
+      "center": {
+        "lat": -13.526839,
+        "lon": -71.9629252
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Pasaje San Francisco",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 367132276,
+      "center": {
+        "lat": -13.5269424,
+        "lon": -71.9625552
+      },
+      "tags": {
+        "leisure": "park",
+        "name": "Parque San Francisco"
+      }
+    },
+    {
+      "type": "way",
+      "id": 367135460,
+      "center": {
+        "lat": -13.5184138,
+        "lon": -71.9830319
+      },
+      "tags": {
+        "addr:city": "Cusco",
+        "amenity": "school",
+        "name": "CEP San Francisco de Asís"
+      }
+    },
+    {
+      "type": "way",
+      "id": 370106033,
+      "center": {
+        "lat": -13.5244872,
+        "lon": -71.9704062
+      },
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "40",
+        "name": "Avenida Pachacútec",
+        "name:etymology:wikidata": "Q213758",
+        "oneway": "yes",
+        "surface": "concrete:plates"
+      }
+    },
+    {
+      "type": "way",
+      "id": 371242334,
+      "center": {
+        "lat": -13.5187916,
+        "lon": -71.9820371
+      },
+      "tags": {
+        "building": "yes",
+        "contact:facebook": "https://www.facebook.com/museosanfranciscocusco/",
+        "ele": "3400",
+        "fee": "yes",
+        "name": "Convento de San Francisco de Asís",
+        "opening_hours": "Mo-Su,PH 09:00-13:00,14:00-18:00",
+        "phone": "+511 431764",
+        "tourism": "museum",
+        "wheelchair": "limited"
+      }
+    },
+    {
+      "type": "way",
+      "id": 371435646,
+      "center": {
+        "lat": -13.5302863,
+        "lon": -71.9654742
+      },
+      "tags": {
+        "highway": "secondary",
+        "maxspeed": "40",
+        "name": "Avenida Túpac Amaru",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 399052001,
+      "center": {
+        "lat": -13.5261914,
+        "lon": -71.9853822
+      },
+      "tags": {
+        "alt_name": "Terminal de Buses a Quillabamba",
+        "amenity": "bus_station",
+        "name": "Terminal Terrestre UTRASIC"
+      }
+    },
+    {
+      "type": "way",
+      "id": 402490962,
+      "center": {
+        "lat": -13.521105,
+        "lon": -71.9822125
+      },
+      "tags": {
+        "foot": "yes",
+        "highway": "pedestrian",
+        "lit": "yes",
+        "name": "Calle Túpac Amaru",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "way",
+      "id": 417454501,
+      "center": {
+        "lat": -13.5246855,
+        "lon": -71.9685865
+      },
+      "tags": {
+        "highway": "secondary",
+        "maxspeed": "40",
+        "name": "Avenida Pachacútec",
+        "name:etymology:wikidata": "Q213758",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 430265518,
+      "center": {
+        "lat": -13.5280569,
+        "lon": -71.9831753
+      },
+      "tags": {
+        "highway": "tertiary",
+        "maxspeed": "40",
+        "name": "Avenida Túpac Amaru",
+        "oneway": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 431479277,
+      "center": {
+        "lat": -13.5282045,
+        "lon": -71.9838438
+      },
+      "tags": {
+        "highway": "tertiary",
+        "maxspeed": "40",
+        "name": "Avenida Túpac Amaru",
+        "name:es": "Puente de Zarzuela",
+        "oneway": "no"
+      }
+    },
+    {
+      "type": "way",
+      "id": 446414737,
+      "center": {
+        "lat": -13.5193815,
+        "lon": -71.9873432
+      },
+      "tags": {
+        "highway": "tertiary",
+        "name": "Avenida Túpac Amaru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 446414749,
+      "center": {
+        "lat": -13.5135478,
+        "lon": -71.9853982
+      },
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "name": "Pasaje Túpac Amaru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 503330741,
+      "center": {
+        "lat": -13.5189816,
+        "lon": -71.9918317
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Avenida Túpac Amaru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 503330743,
+      "center": {
+        "lat": -13.520195,
+        "lon": -71.9894288
+      },
+      "tags": {
+        "highway": "tertiary",
+        "name": "Avenida Túpac Amaru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 510327398,
+      "center": {
+        "lat": -13.5305625,
+        "lon": -71.9672654
+      },
+      "tags": {
+        "highway": "secondary",
+        "name": "Avenida Túpac Amaru",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 561115356,
+      "center": {
+        "lat": -13.5195936,
+        "lon": -71.9736032
+      },
+      "tags": {
+        "name": "Plaza Limacpampa Grande",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 585246585,
+      "center": {
+        "lat": -13.5246914,
+        "lon": -71.9688742
+      },
+      "tags": {
+        "highway": "secondary",
+        "maxspeed": "40",
+        "name": "Avenida Pachacútec",
+        "name:etymology:wikidata": "Q213758",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 586137302,
+      "center": {
+        "lat": -13.5441999,
+        "lon": -71.9324587
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Avenida Pachacutec"
+      }
+    },
+    {
+      "type": "way",
+      "id": 599079242,
+      "center": {
+        "lat": -13.5248287,
+        "lon": -71.9678892
+      },
+      "tags": {
+        "highway": "residential",
+        "maxspeed": "40",
+        "name": "Avenida Pachacútec",
+        "name:etymology:wikidata": "Q213758",
+        "oneway": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 616210547,
+      "center": {
+        "lat": -13.5217217,
+        "lon": -71.9818052
+      },
+      "tags": {
+        "highway": "residential",
+        "lit": "yes",
+        "maxspeed": "30",
+        "name": "Calle Túpac Amaru",
+        "oneway": "yes",
+        "sidewalk": "both",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 616211100,
+      "center": {
+        "lat": -13.5203891,
+        "lon": -71.9826808
+      },
+      "tags": {
+        "foot": "yes",
+        "highway": "pedestrian",
+        "name": "Calle Túpac Amaru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 640940075,
+      "center": {
+        "lat": -13.5194197,
+        "lon": -71.9738143
+      },
+      "tags": {
+        "cycleway:right": "shared_lane",
+        "highway": "primary",
+        "maxspeed": "30",
+        "name": "Limacpampa Grande",
+        "name:qu": "Hathun Rimaqpanpa",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 656842613,
+      "center": {
+        "lat": -13.5305597,
+        "lon": -71.9532989
+      },
+      "tags": {
+        "highway": "secondary",
+        "lane_markings": "no",
+        "name": "Avenida Túpac Amaru",
+        "name:etymology:wikidata": "Q296269",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 656842614,
+      "center": {
+        "lat": -13.5304752,
+        "lon": -71.9540583
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "50",
+        "name": "Avenida Túpac Amaru",
+        "name:etymology:wikidata": "Q296269",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "smoothness": "excellent",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 656842615,
+      "center": {
+        "lat": -13.5290654,
+        "lon": -71.9603049
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "maxspeed": "40",
+        "name": "Avenida Túpac Amaru",
+        "name:etymology:wikidata": "Q296269",
+        "oneway": "yes",
+        "ref": "PE-28G",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 656842616,
+      "center": {
+        "lat": -13.5290536,
+        "lon": -71.9597899
+      },
+      "tags": {
+        "highway": "secondary",
+        "lane_markings": "no",
+        "name": "Avenida Túpac Amaru",
+        "name:etymology:wikidata": "Q296269",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 668575501,
+      "center": {
+        "lat": -13.52352,
+        "lon": -71.9550369
+      },
+      "tags": {
+        "addr:street": "Avenida de la Cultura",
+        "amenity": "hospital",
+        "email": "mesapartesvirtual@hrcusco.gob.pe",
+        "emergency": "yes",
+        "healthcare": "hospital",
+        "name": "Hospital Regional del Cusco",
+        "name:en": "Regional Hospital of Cusco",
+        "opening_hours": "24/7",
+        "operator": "Gobierno Regional",
+        "operator:type": "public",
+        "operator:wikidata": "Q3824815",
+        "phone": "+51 84 231131",
+        "ref:category": "III-1",
+        "ref:microred": "0",
+        "ref:red": "0",
+        "source": "www.minsa.gob.pe",
+        "website": "https://hrcusco.gob.pe/",
+        "wheelchair": "yes"
+      }
+    },
+    {
+      "type": "way",
+      "id": 740529078,
+      "center": {
+        "lat": -13.544302,
+        "lon": -71.9322639
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Avenida Pachacutec"
+      }
+    },
+    {
+      "type": "way",
+      "id": 801008422,
+      "center": {
+        "lat": -13.5300781,
+        "lon": -71.9373562
+      },
+      "tags": {
+        "alt_name": "Plazoleta de San Sebastián",
+        "area": "yes",
+        "highway": "pedestrian",
+        "leisure": "park",
+        "lit": "yes",
+        "name": "Plaza de Armas San Sebastián",
+        "smoothness": "excellent",
+        "surface": "paving_stones"
+      }
+    },
+    {
+      "type": "way",
+      "id": 874784162,
+      "center": {
+        "lat": -13.5205998,
+        "lon": -71.9825406
+      },
+      "tags": {
+        "foot": "yes",
+        "highway": "pedestrian",
+        "name": "Calle Túpac Amaru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 993092889,
+      "center": {
+        "lat": -13.5296605,
+        "lon": -71.9614475
+      },
+      "tags": {
+        "highway": "cycleway",
+        "lit": "yes",
+        "name": "Ciclovía Tupac Amaru",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 993092890,
+      "center": {
+        "lat": -13.5297048,
+        "lon": -71.9614609
+      },
+      "tags": {
+        "highway": "cycleway",
+        "name": "Ciclovía Tupac Amaru",
+        "oneway": "yes",
+        "surface": "asphalt",
+        "width": "1.5"
+      }
+    },
+    {
+      "type": "way",
+      "id": 993339635,
+      "center": {
+        "lat": -13.5227322,
+        "lon": -71.9665217
+      },
+      "tags": {
+        "name": "Plaza Túpac Amaru",
+        "place": "square"
+      }
+    },
+    {
+      "type": "way",
+      "id": 996768636,
+      "center": {
+        "lat": -13.5197581,
+        "lon": -71.9734843
+      },
+      "tags": {
+        "cycleway:right": "shared_lane",
+        "highway": "primary",
+        "maxspeed": "30",
+        "name": "Limacpampa Grande",
+        "oneway": "yes",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1004290990,
+      "center": {
+        "lat": -13.5336523,
+        "lon": -71.9614319
+      },
+      "tags": {
+        "highway": "footway",
+        "name": "Pasaje San Pedro",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1086606190,
+      "center": {
+        "lat": -13.5289437,
+        "lon": -71.960267
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "name": "Avenida Túpac Amaru",
+        "name:etymology:wikidata": "Q296269",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1086606192,
+      "center": {
+        "lat": -13.5294136,
+        "lon": -71.9622069
+      },
+      "tags": {
+        "highway": "secondary",
+        "maxspeed": "40",
+        "name": "Avenida Túpac Amaru",
+        "name:etymology:wikidata": "Q296269",
+        "oneway": "yes",
+        "surface": "concrete"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1162006025,
+      "center": {
+        "lat": -13.5243601,
+        "lon": -71.9710666
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Avenida Pachacútec",
+        "name:etymology:wikidata": "Q213758"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1464240557,
+      "center": {
+        "lat": -13.5346044,
+        "lon": -71.9657364
+      },
+      "tags": {
+        "amenity": "bus_station",
+        "bus": "yes",
+        "name": "Terminal Terrestre de Cusco",
+        "public_transport": "station"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1571888098,
+      "center": {
+        "lat": -13.5295669,
+        "lon": -71.9408164
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "50",
+        "name": "Prolongación Avenida Túpac Amaru",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1572281614,
+      "center": {
+        "lat": -13.5439045,
+        "lon": -71.9348398
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Avenida Pachacutec"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1572359696,
+      "center": {
+        "lat": -13.5242935,
+        "lon": -71.9720997
+      },
+      "tags": {
+        "highway": "tertiary",
+        "lanes": "2",
+        "maxspeed": "40",
+        "name": "Avenida Pachacútec",
+        "name:etymology:wikidata": "Q213758",
+        "oneway": "yes",
+        "surface": "concrete:plates"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1572410914,
+      "center": {
+        "lat": -13.5439751,
+        "lon": -71.9336203
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Avenida Pachacutec"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1572410915,
+      "center": {
+        "lat": -13.5445802,
+        "lon": -71.9312282
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Avenida Pachacutec"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1575288132,
+      "center": {
+        "lat": -13.5178481,
+        "lon": -71.9813745
+      },
+      "tags": {
+        "highway": "residential",
+        "lanes": "2",
+        "maxspeed": "30",
+        "name": "Plaza San Francisco",
+        "surface": "sett"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1580012647,
+      "center": {
+        "lat": -13.530381,
+        "lon": -71.9828354
+      },
+      "tags": {
+        "highway": "residential",
+        "name": "Avenida Túpac Amaru"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1580032065,
+      "center": {
+        "lat": -13.5301622,
+        "lon": -71.943533
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "50",
+        "name": "Prolongación Avenida Túpac Amaru",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "way",
+      "id": 1580032076,
+      "center": {
+        "lat": -13.5302476,
+        "lon": -71.9435013
+      },
+      "tags": {
+        "highway": "secondary",
+        "lanes": "2",
+        "lit": "yes",
+        "maxspeed": "50",
+        "name": "Prolongación Avenida Túpac Amaru",
+        "oneway": "yes",
+        "sidewalk": "right",
+        "surface": "asphalt"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 4258326,
+      "center": {
+        "lat": -13.5266475,
+        "lon": -71.9532669
+      },
+      "tags": {
+        "name": "tupac amaru",
+        "route": "bus",
+        "type": "route"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 4258329,
+      "center": {
+        "lat": -13.5277081,
+        "lon": -71.9572121
+      },
+      "tags": {
+        "name": "tupac amaru",
+        "route": "bus",
+        "type": "route"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 4258332,
+      "center": {
+        "lat": -13.5265268,
+        "lon": -71.9532033
+      },
+      "tags": {
+        "name": "tupac amaru",
+        "route": "bus",
+        "type": "route"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 4258334,
+      "center": {
+        "lat": -13.5277892,
+        "lon": -71.9571852
+      },
+      "tags": {
+        "name": "tupac amaru",
+        "route": "bus",
+        "type": "route"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 4258335,
+      "center": {
+        "lat": -13.5259565,
+        "lon": -71.9621724
+      },
+      "tags": {
+        "name": "tupac amaru",
+        "route": "bus",
+        "type": "route"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 4258337,
+      "center": {
+        "lat": -13.5249121,
+        "lon": -71.9646454
+      },
+      "tags": {
+        "name": "tupac amaru",
+        "route": "bus",
+        "type": "route"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 4258339,
+      "center": {
+        "lat": -13.5241696,
+        "lon": -71.9673194
+      },
+      "tags": {
+        "name": "tupac amaru",
+        "route": "bus",
+        "type": "route"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 4258341,
+      "center": {
+        "lat": -13.5237361,
+        "lon": -71.9703873
+      },
+      "tags": {
+        "name": "tupac amaru",
+        "route": "bus",
+        "type": "route"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 21817020,
+      "center": {
+        "lat": -13.5350082,
+        "lon": -71.944403
+      },
+      "tags": {
+        "charge": "1.50 PEN",
+        "duration": "60",
+        "fee": "yes",
+        "from": "Urb. Manco Capac",
+        "interval": "10",
+        "name": "RTU-13 Tupac Amaru II: Urb. Manco Capac => Urb. Altiva Canas",
+        "operator": "Tupac Amaru II",
+        "public_transport:version": "2",
+        "ref": "RTU-13",
+        "route": "bus",
+        "to": "Urb. Altiva Canas",
+        "type": "route",
+        "wikimedia_commons": "Category:RTU-13_Tupac_Amaru_II"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 21817021,
+      "center": {
+        "lat": -13.5334519,
+        "lon": -71.9445073
+      },
+      "tags": {
+        "charge": "1.50 PEN",
+        "duration": "60",
+        "fee": "yes",
+        "from": "Urb. Altiva Canas",
+        "interval": "10",
+        "name": "RTU-13 Tupac Amaru II: Urb. Altiva Canas => Urb. Manco Capac",
+        "operator": "Tupac Amaru II",
+        "public_transport:version": "2",
+        "ref": "RTU-13",
+        "route": "bus",
+        "to": "Urb. Manco Capac",
+        "type": "route",
+        "wikimedia_commons": "Category:RTU-13_Tupac_Amaru_II"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 21865344,
+      "center": {
+        "lat": -13.5195925,
+        "lon": -71.9741112
+      },
+      "tags": {
+        "charge": "1.50 PEN",
+        "duration": "60",
+        "fee": "yes",
+        "from": "Urb. 30 de Setiembre",
+        "interval": "10",
+        "name": "RTI-04 Pachacutec: Urb. 30 de Setiembre => Cachimayo",
+        "operator": "Pachacutec",
+        "public_transport:version": "2",
+        "ref": "RTI-04",
+        "route": "bus",
+        "to": "Cachimayo",
+        "type": "route",
+        "wikimedia_commons": "Category:Category:RTI-04_Pachacutec"
+      }
+    },
+    {
+      "type": "relation",
+      "id": 21865345,
+      "center": {
+        "lat": -13.5195925,
+        "lon": -71.9741112
+      },
+      "tags": {
+        "charge": "1.50 PEN",
+        "duration": "60",
+        "fee": "yes",
+        "from": "Cachimayo",
+        "interval": "10",
+        "name": "RTI-04 Pachacutec: Cachimayo => Urb. 30 de Setiembre",
+        "operator": "Pachacutec",
+        "public_transport:version": "2",
+        "ref": "RTI-04",
+        "route": "bus",
+        "to": "Urb. 30 de Setiembre",
+        "type": "route",
+        "wikimedia_commons": "Category:Category:RTI-04_Pachacutec"
+      }
+    }
+  ]
+}

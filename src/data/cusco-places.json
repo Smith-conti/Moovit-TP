@@ -1,0 +1,217 @@
+{
+  "source": "OpenStreetMap contributors",
+  "license": "ODbL 1.0",
+  "sourceTimestamp": "2026-11-21T02:07:43Z",
+  "retrievedAt": "2026-11-21T02:10:15.155Z",
+  "coordinateMeaning": "OSM point or bounding-box center of the named landmark; not an official bus stop or verified entrance",
+  "stops": [
+    {
+      "id": "10000000-0000-4000-8000-000000000001",
+      "name": "Mercado de San Pedro",
+      "latitude": -13.5211485,
+      "longitude": -71.982513,
+      "osmUrl": "https://www.openstreetmap.org/way/66325451",
+      "osmName": "Mercado de San Pedro",
+      "legacyName": "Centro demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000002",
+      "name": "Plaza San Francisco",
+      "latitude": -13.5185054,
+      "longitude": -71.9813643,
+      "osmUrl": "https://www.openstreetmap.org/way/24025873",
+      "osmName": "Plaza San Francisco",
+      "legacyName": "San Blas demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000003",
+      "name": "Plaza de Armas",
+      "latitude": -13.5167674,
+      "longitude": -71.9787787,
+      "osmUrl": "https://www.openstreetmap.org/node/6266294785",
+      "osmName": "Plaza de Armas",
+      "legacyName": "Mercado demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000004",
+      "name": "Qorikancha",
+      "latitude": -13.5202622,
+      "longitude": -71.9751405,
+      "osmUrl": "https://www.openstreetmap.org/node/803941090",
+      "osmName": "Qorikancha",
+      "legacyName": "Estación demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000005",
+      "name": "Plaza Limacpampa Grande",
+      "latitude": -13.5195936,
+      "longitude": -71.9736032,
+      "osmUrl": "https://www.openstreetmap.org/way/561115356",
+      "osmName": "Plaza Limacpampa Grande",
+      "legacyName": "Parque Norte demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000006",
+      "name": "Plaza Túpac Amaru",
+      "latitude": -13.5227322,
+      "longitude": -71.9665217,
+      "osmUrl": "https://www.openstreetmap.org/way/993339635",
+      "osmName": "Plaza Túpac Amaru",
+      "legacyName": "Universidad demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000007",
+      "name": "UNSAAC – Ciudad Universitaria",
+      "latitude": -13.5217441,
+      "longitude": -71.9586984,
+      "osmUrl": "https://www.openstreetmap.org/way/224678764",
+      "osmName": "Universidad Nacional de San Antonio Abad del Cusco",
+      "legacyName": "Hospital demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000008",
+      "name": "Hospital Regional del Cusco",
+      "latitude": -13.52352,
+      "longitude": -71.9550369,
+      "osmUrl": "https://www.openstreetmap.org/way/668575501",
+      "osmName": "Hospital Regional del Cusco",
+      "legacyName": "Terminal demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000009",
+      "name": "Terminal Terrestre de Cusco",
+      "latitude": -13.5346044,
+      "longitude": -71.9657364,
+      "osmUrl": "https://www.openstreetmap.org/way/1464240557",
+      "osmName": "Terminal Terrestre de Cusco",
+      "legacyName": "Plaza Sur demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000010",
+      "name": "Plaza Regocijo",
+      "latitude": -13.5170891,
+      "longitude": -71.9802023,
+      "osmUrl": "https://www.openstreetmap.org/way/24025790",
+      "osmName": "Plaza Regocijo",
+      "legacyName": "Jardines demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000011",
+      "name": "Estación Wanchaq",
+      "latitude": -13.5254376,
+      "longitude": -71.9711633,
+      "osmUrl": "https://www.openstreetmap.org/node/7177394669",
+      "osmName": "Wanchaq",
+      "legacyName": "Mirador demo"
+    },
+    {
+      "id": "10000000-0000-4000-8000-000000000012",
+      "name": "Monumento al Inca Pachacútec",
+      "latitude": -13.5317467,
+      "longitude": -71.9684199,
+      "osmUrl": "https://www.openstreetmap.org/node/6567959087",
+      "osmName": "Monumento al Inca Pachacutec",
+      "legacyName": "Valle demo"
+    }
+  ],
+  "lines": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "code": "D1",
+      "name": "Centro histórico",
+      "color": "#0f766e"
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000002",
+      "code": "D2",
+      "name": "Cultura y Wanchaq",
+      "color": "#b45309"
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000003",
+      "code": "D3",
+      "name": "Centro y Pachacútec",
+      "color": "#6366f1"
+    }
+  ],
+  "routes": [
+    {
+      "id": "30000000-0000-4000-8000-000000000001",
+      "line_id": "20000000-0000-4000-8000-000000000001",
+      "name": "D1 · Ida",
+      "direction": 0,
+      "stopIds": [
+        "10000000-0000-4000-8000-000000000001",
+        "10000000-0000-4000-8000-000000000002",
+        "10000000-0000-4000-8000-000000000003",
+        "10000000-0000-4000-8000-000000000004",
+        "10000000-0000-4000-8000-000000000005"
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000002",
+      "line_id": "20000000-0000-4000-8000-000000000001",
+      "name": "D1 · Regreso",
+      "direction": 1,
+      "stopIds": [
+        "10000000-0000-4000-8000-000000000005",
+        "10000000-0000-4000-8000-000000000004",
+        "10000000-0000-4000-8000-000000000003",
+        "10000000-0000-4000-8000-000000000002",
+        "10000000-0000-4000-8000-000000000001"
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000003",
+      "line_id": "20000000-0000-4000-8000-000000000002",
+      "name": "D2 · Ida",
+      "direction": 0,
+      "stopIds": [
+        "10000000-0000-4000-8000-000000000005",
+        "10000000-0000-4000-8000-000000000006",
+        "10000000-0000-4000-8000-000000000007",
+        "10000000-0000-4000-8000-000000000008",
+        "10000000-0000-4000-8000-000000000009"
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000004",
+      "line_id": "20000000-0000-4000-8000-000000000002",
+      "name": "D2 · Regreso",
+      "direction": 1,
+      "stopIds": [
+        "10000000-0000-4000-8000-000000000009",
+        "10000000-0000-4000-8000-000000000008",
+        "10000000-0000-4000-8000-000000000007",
+        "10000000-0000-4000-8000-000000000006",
+        "10000000-0000-4000-8000-000000000005"
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000005",
+      "line_id": "20000000-0000-4000-8000-000000000003",
+      "name": "D3 · Ida",
+      "direction": 0,
+      "stopIds": [
+        "10000000-0000-4000-8000-000000000003",
+        "10000000-0000-4000-8000-000000000010",
+        "10000000-0000-4000-8000-000000000011",
+        "10000000-0000-4000-8000-000000000012",
+        "10000000-0000-4000-8000-000000000009"
+      ]
+    },
+    {
+      "id": "30000000-0000-4000-8000-000000000006",
+      "line_id": "20000000-0000-4000-8000-000000000003",
+      "name": "D3 · Regreso",
+      "direction": 1,
+      "stopIds": [
+        "10000000-0000-4000-8000-000000000009",
+        "10000000-0000-4000-8000-000000000012",
+        "10000000-0000-4000-8000-000000000011",
+        "10000000-0000-4000-8000-000000000010",
+        "10000000-0000-4000-8000-000000000003"
+      ]
+    }
+  ]
+}

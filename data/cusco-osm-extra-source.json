@@ -1,0 +1,189 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-11-21T02:07:43Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+    {
+      "type": "node",
+      "id": 966364584,
+      "lat": -13.5178761,
+      "lon": -71.9783384,
+      "tags": {
+        "amenity": "university",
+        "check_date": "2026-01-23",
+        "name": "Facultad de Derecho Unsaac",
+        "operator": "Unsaac"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7177394669,
+      "lat": -13.5254376,
+      "lon": -71.9711633,
+      "tags": {
+        "ele": "3354",
+        "name": "Wanchaq",
+        "public_transport": "station",
+        "railway": "station",
+        "railway:ref": "CUZ",
+        "wheelchair": "limited",
+        "wikidata": "Q99923177"
+      }
+    },
+    {
+      "type": "node",
+      "id": 7178193012,
+      "lat": -13.5216139,
+      "lon": -71.9836973,
+      "tags": {
+        "name": "San Pedro",
+        "public_transport": "station",
+        "railway": "station",
+        "train": "yes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 11006458584,
+      "lat": -13.5240327,
+      "lon": -71.9778809,
+      "tags": {
+        "amenity": "university",
+        "name": "Universidad Tecnológica de los Andes"
+      }
+    },
+    {
+      "type": "node",
+      "id": 14152315574,
+      "lat": -13.5222965,
+      "lon": -71.9595537,
+      "tags": {
+        "amenity": "university",
+        "education": "university",
+        "name": "Escuela Profesional de Turismo"
+      }
+    },
+    {
+      "type": "way",
+      "id": 224678764,
+      "center": {
+        "lat": -13.5217441,
+        "lon": -71.9586984
+      },
+      "tags": {
+        "addr:city": "Cusco",
+        "addr:housenumber": "733",
+        "addr:street": "Avenida de la Cultura",
+        "amenity": "university",
+        "check_date": "2024-11-17",
+        "name": "Universidad Nacional de San Antonio Abad del Cusco",
+        "phone": "+51 84 604100",
+        "short_name": "UNSAAC",
+        "website": "https://www.unsaac.edu.pe/",
+        "wheelchair": "yes",
+        "wikidata": "Q916367",
+        "wikipedia": "es:Universidad Nacional de San Antonio Abad del Cusco"
+      }
+    },
+    {
+      "type": "way",
+      "id": 259573323,
+      "center": {
+        "lat": -13.5204126,
+        "lon": -71.9592547
+      },
+      "tags": {
+        "amenity": "university",
+        "building": "yes",
+        "name": "Facultad de Ingeniería Civil"
+      }
+    },
+    {
+      "type": "way",
+      "id": 259573539,
+      "center": {
+        "lat": -13.5200304,
+        "lon": -71.9603281
+      },
+      "tags": {
+        "amenity": "university",
+        "building": "yes",
+        "check_date": "2024-04-01",
+        "name": "Laboratorio de Mecánica de Suelos de la Facultad de Ingeniería Civil"
+      }
+    },
+    {
+      "type": "way",
+      "id": 367128987,
+      "center": {
+        "lat": -13.5181287,
+        "lon": -71.9614397
+      },
+      "tags": {
+        "addr:city": "cusco",
+        "amenity": "university",
+        "name": "Academia Master"
+      }
+    },
+    {
+      "type": "way",
+      "id": 367130356,
+      "center": {
+        "lat": -13.5187899,
+        "lon": -71.9672351
+      },
+      "tags": {
+        "addr:city": "Cusco",
+        "addr:street": "Puputi",
+        "amenity": "university",
+        "check_date": "2024-03-31",
+        "name": "Universidad Alas Peruanas",
+        "note": "Es la central"
+      }
+    },
+    {
+      "type": "way",
+      "id": 367131806,
+      "center": {
+        "lat": -13.5324683,
+        "lon": -71.9470192
+      },
+      "tags": {
+        "addr:city": "Cusco",
+        "amenity": "university",
+        "check_date": "2024-04-01",
+        "name": "Universidad Alas Peruanas",
+        "note": "facultad de ingeniería ambiental e ingeniería de sistemas"
+      }
+    },
+    {
+      "type": "way",
+      "id": 367467363,
+      "center": {
+        "lat": -13.5307186,
+        "lon": -71.973935
+      },
+      "tags": {
+        "amenity": "university",
+        "check_date": "2024-11-17",
+        "name": "Civil UAP"
+      }
+    },
+    {
+      "type": "way",
+      "id": 670831668,
+      "center": {
+        "lat": -13.5221661,
+        "lon": -71.9648341
+      },
+      "tags": {
+        "amenity": "university",
+        "check_date": "2024-05-02",
+        "name": "Universidad Andina del Cusco - Centro de Idiomas"
+      }
+    }
+  ]
+}
