@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { BusFront, MapPin, UserRound } from "lucide-react";
+import { BusFront, MapPin } from "lucide-react";
+import { HeaderAccount } from "@/features/auth/header-account";
 import { PwaInstall } from "@/components/layout/pwa-install";
 import { Navigation } from "@/components/layout/navigation";
 import "./globals.css";
@@ -38,10 +39,7 @@ export default function RootLayout({
                 <MapPin size={14} />
                 Cusco, Perú
               </span>
-              <Link className="account-link" href="/favoritos" aria-label="Mi cuenta y favoritos">
-                <UserRound size={18} />
-                <span>Mi cuenta</span>
-              </Link>
+              <HeaderAccount />
             </div>
           </div>
         </header>

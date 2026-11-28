@@ -21,6 +21,16 @@ Para habilitar cuentas y administración, copiar `.env.example` a `.env.local`, 
 
 Si ya tienes `.env` configurado, no hace falta crear `.env.local`. La guía para probar RF-01 a RF-05, sin modificar el informe académico, está en [rf01-rf05.md](docs/rf01-rf05.md).
 
+### Precarga del login para pruebas
+
+Para completar correo y contraseña de una cuenta de prueba existente, configura `PRESENTATION_LOGIN_ENABLED=true`, `PRESENTATION_LOGIN_EMAIL` y `PRESENTATION_LOGIN_PASSWORD` en tu `.env` local. No se crea una cuenta ni se inicia sesión automáticamente; el formulario sigue siendo editable. Los campos de registro permanecen vacíos.
+
+La precarga solo funciona en desarrollo y para los hosts de `PRESENTATION_LOGIN_HOSTS` (por defecto localhost, loopback y `192.168.0.218`). En producción permanece desactivada. Utiliza una cuenta dedicada a pruebas: estas credenciales se entregan al formulario del navegador. No se versionan en Git.
+
+`PRESENTATION_LOGIN_USERNAME` permite mostrar un alias como `Demo` en lugar del correo. Al acceder, se envía el correo configurado en `PRESENTATION_LOGIN_EMAIL` al servicio de autenticación. La cuenta debe existir y tener la contraseña configurada; la precarga no la crea.
+
+El favicon de pestaña y accesos directos se genera desde `src/app/icon.svg`: `node scripts/build-pwa-icons.mjs`. Incluye imágenes de 16, 32 y 48 píxeles en `src/app/favicon.ico`, además de los iconos PWA.
+
 ## Base de datos
 
 En el SQL Editor de un **proyecto Supabase nuevo**:

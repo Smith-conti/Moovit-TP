@@ -10,7 +10,7 @@ export function AuthForm({
 }: {
   configured: boolean;
   confirmationError: boolean;
-  presentation?: { email: string; password: string };
+  presentation?: { email: string; password: string; username?: string };
 }) {
   const [signup, setSignup] = useState(false),
     [busy, setBusy] = useState(false),
@@ -32,7 +32,7 @@ export function AuthForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           action: signup ? "signup" : "login",
-          email: form.get("email"),
+          email: !signup && presentation?.username && String(form.get("email")).trim().toLowerCase() === presentation.username.toLowerCase() ? presentation.email : form.get("email"),
           password: form.get("password"),
         }),
       });
@@ -100,13 +100,13 @@ export function AuthForm({
       )}
       <form id="auth-form" key={signup ? "signup" : "login"} onSubmit={submit}>
         <div className="field">
-          <label htmlFor="email">Correo electrónico</label>
+          <label htmlFor="email">{!signup && presentation?.username ? "Usuario o correo electrónico" : "Correo electrónico"}</label>
           <input
             id="email"
             name="email"
-            type="email"
+            type={!signup && presentation?.username ? "text" : "email"}
             autoComplete={signup ? "email" : "username"}
-            defaultValue={signup ? "" : (presentation?.email ?? "")}
+            defaultValue={signup ? "" : (presentation?.username ?? presentation?.email ?? "")}
             required
             maxLength={254}
           />

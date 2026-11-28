@@ -24,6 +24,7 @@ export default defineConfig({
         PRESENTATION_LOGIN_ENABLED: "true",
         PRESENTATION_LOGIN_EMAIL: "ana@example.test",
         PRESENTATION_LOGIN_PASSWORD: "test-password-123",
+        PRESENTATION_LOGIN_USERNAME: "Demo",
       },
     },
   ],
