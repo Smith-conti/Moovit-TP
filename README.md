@@ -25,7 +25,18 @@ Si ya tienes `.env` configurado, no hace falta crear `.env.local`. La guía para
 
 Para completar correo y contraseña de una cuenta de prueba existente, configura `PRESENTATION_LOGIN_ENABLED=true`, `PRESENTATION_LOGIN_EMAIL` y `PRESENTATION_LOGIN_PASSWORD` en tu `.env` local. No se crea una cuenta ni se inicia sesión automáticamente; el formulario sigue siendo editable. Los campos de registro permanecen vacíos.
 
-La precarga solo funciona en desarrollo y para los hosts de `PRESENTATION_LOGIN_HOSTS` (por defecto localhost, loopback y `192.168.0.218`). En producción permanece desactivada. Utiliza una cuenta dedicada a pruebas: estas credenciales se entregan al formulario del navegador. No se versionan en Git.
+La precarga requiere activación explícita y un host permitido en `PRESENTATION_LOGIN_HOSTS`. En desarrollo se admiten por defecto localhost, loopback y `192.168.0.218`; en producción es obligatorio configurar los dominios exactos. Utiliza una cuenta dedicada a pruebas: estas credenciales se entregan a quienes abran el formulario del login en ese dominio, aunque las variables no tengan prefijo `NEXT_PUBLIC_`. No se versionan en Git.
+
+En Vercel, configura estas variables en **Settings → Environment Variables**, seleccionando el entorno Production:
+
+```dotenv
+PRESENTATION_LOGIN_ENABLED=true
+PRESENTATION_LOGIN_EMAIL=correo-de-la-cuenta-de-pruebas
+PRESENTATION_LOGIN_PASSWORD=contraseña-de-la-cuenta-de-pruebas
+PRESENTATION_LOGIN_HOSTS=tu-proyecto.vercel.app
+```
+
+El dominio debe ir sin `https://`, puerto ni ruta; separa varios dominios con comas. Deja `PRESENTATION_LOGIN_USERNAME` vacío para mostrar el correo. Después publica el código actualizado y crea un nuevo despliegue para que se apliquen las variables. El `.env` local no se sube a Vercel.
 
 `PRESENTATION_LOGIN_USERNAME` permite mostrar un alias como `Demo` en lugar del correo. Al acceder, se envía el correo configurado en `PRESENTATION_LOGIN_EMAIL` al servicio de autenticación. La cuenta debe existir y tener la contraseña configurada; la precarga no la crea.
 

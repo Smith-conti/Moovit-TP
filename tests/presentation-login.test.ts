@@ -19,9 +19,20 @@ describe("autocompletado de presentación", () => {
       email: "presenter@example.test",
       password: "test-only-password",
     }));
-  it("permanece desactivado en producción aunque se configure", () => {
+  it("requiere hosts explícitos en producción", () => {
     vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("PRESENTATION_LOGIN_HOSTS", "");
     expect(presentationLogin("localhost:3000")).toBeUndefined();
+    expect(presentationLogin("mi-app.vercel.app")).toBeUndefined();
+  });
+  it("precarga en producción solo en el dominio autorizado y con activación explícita", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    vi.stubEnv("PRESENTATION_LOGIN_HOSTS", "mi-app.vercel.app");
+    expect(presentationLogin("mi-app.vercel.app")).toEqual({ email: "presenter@example.test", password: "test-only-password" });
+    expect(presentationLogin("otra-app.vercel.app")).toBeUndefined();
+    expect(presentationLogin("mi-app.vercel.app.ejemplo.com")).toBeUndefined();
+    vi.stubEnv("PRESENTATION_LOGIN_ENABLED", "false");
+    expect(presentationLogin("mi-app.vercel.app")).toBeUndefined();
   });
   it("no expone datos en otros hosts", () =>
     expect(presentationLogin("example.com")).toBeUndefined());
