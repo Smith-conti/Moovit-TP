@@ -3,7 +3,12 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Heart } from "lucide-react";
 import { Button } from "@/components/ui/button";
-export function FavoriteButton({
+import { isReferenceId, LocalFavoriteButton } from "./local-favorites";
+type Props = { kind: "line" | "stop"; targetId: string; saved?: boolean };
+export function FavoriteButton(props: Props) {
+  return isReferenceId(props.targetId) ? <LocalFavoriteButton targetId={props.targetId} /> : <RemoteFavoriteButton {...props} />;
+}
+function RemoteFavoriteButton({
   kind,
   targetId,
   saved = false,

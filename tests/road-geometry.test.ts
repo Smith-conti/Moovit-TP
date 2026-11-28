@@ -97,7 +97,7 @@ describe("geometrías viales de Cusco", () => {
     const changed = {
       ...network,
       stops: network.stops.map((s, i) =>
-        i === 0 ? { ...s, latitude: s.latitude + 0.001 } : s,
+        i === 0 ? { ...s, latitude: s.latitude! + 0.001 } : s,
       ),
     };
     expect(

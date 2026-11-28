@@ -1,20 +1,21 @@
 "use client";
 import {
   MapContainer,
-  TileLayer,
   Marker,
   Popup,
   Polyline,
   useMap,
 } from "react-leaflet";
-import { useEffect, useRef, useState } from "react";
-import type { TileLayer as LeafletTileLayer } from "leaflet";
+import { Fragment, useEffect } from "react";
 import { divIcon, latLngBounds, type LatLngTuple } from "leaflet";
 import { placeReference } from "@/lib/place-reference";
 import type { Network } from "@/domain/entities/network";
+import { hasCoordinates } from "@/domain/entities/network";
 import type { Journey } from "@/domain/routing/planner";
 import "leaflet/dist/leaflet.css";
 import VehicleSimulation from "./vehicle-simulation";
+import { stopDisplayName } from "@/domain/services/stop-options";
+import { MapTiles } from "./map-tiles";
 function Viewport({
   network,
   journey,
@@ -36,12 +37,12 @@ function Viewport({
             ) ??
             leg.stopIds.flatMap((id) => {
               const stop = network.stops.find((s) => s.id === id);
-              return stop
+              return stop && hasCoordinates(stop)
                 ? [[stop.latitude, stop.longitude] as LatLngTuple]
                 : [];
             }),
         )
-      : network.stops.map((s) => [s.latitude, s.longitude]);
+      : network.stops.filter(hasCoordinates).map((s) => [s.latitude, s.longitude]);
     const update = () => {
       map.invalidateSize({ pan: false });
       if (coordinates.length)
@@ -60,7 +61,7 @@ function Viewport({
   }, [map, network, journey]);
   useEffect(() => {
     const stop = network.stops.find((s) => s.id === selectedStopId);
-    if (stop)
+    if (stop && hasCoordinates(stop))
       map.setView([stop.latitude, stop.longitude], 17, { animate: false });
   }, [map, network, selectedStopId, focusRevision]);
   return null;
@@ -72,7 +73,9 @@ export default function NetworkMap({
   selectedStopId,
   showStops = true,
   simulating = false,
+  onSimulationComplete,
   focusRevision,
+  showJourneyEndpoints = true,
 }: {
   network: Network;
   journey: Journey | null;
@@ -80,11 +83,10 @@ export default function NetworkMap({
   selectedStopId?: string;
   showStops?: boolean;
   simulating?: boolean;
+  onSimulationComplete?: () => void;
   focusRevision?: number;
+  showJourneyEndpoints?: boolean;
 }) {
-  const [tileLoading, setTileLoading] = useState(true),
-    [tileError, setTileError] = useState(false);
-  const tiles = useRef<LeafletTileLayer | null>(null);
   return (
     <MapContainer
       center={[-13.526, -71.965]}
@@ -101,55 +103,36 @@ export default function NetworkMap({
         selectedStopId={selectedStopId}
         focusRevision={focusRevision}
       />
-      <TileLayer
-        ref={tiles}
-        eventHandlers={{
-          loading: () => setTileLoading(true),
-          load: () => setTileLoading(false),
-          tileerror: () => setTileError(true),
-        }}
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · Trazados: <a href="https://routing.openstreetmap.de/about.html">OSRM / FOSSGIS</a> · <a href="https://www.openstreetmap.org/fixthemap">Corregir mapa</a>'
-        url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
-      />
-      {(tileLoading || tileError) && (
-        <div className="map-tile-notice" role="status">
-          {tileError ? (
-            <>
-              <span>La cartografía no pudo cargarse por completo.</span>
-              <button
-                type="button"
-                onClick={() => {
-                  setTileError(false);
-                  setTileLoading(true);
-                  tiles.current?.redraw();
-                }}
-              >
-                Reintentar mapa
-              </button>
-            </>
-          ) : (
-            <span>Cargando cartografía…</span>
-          )}
-        </div>
-      )}
-      {journey?.legs.some((leg) => leg.roadGeometry) && (
-        <Polyline
-          positions={journey.legs.flatMap(
-            (leg) =>
-              leg.roadGeometry?.coordinates.map((segment) =>
-                segment.map(([lon, lat]) => [lat, lon] as LatLngTuple),
-              ) ?? [],
-          )}
-          pathOptions={{ color: "#0f766e", weight: 5, opacity: 0.9 }}
-        >
-          <Popup>
-            Recorrido seleccionado sobre calles de OpenStreetMap. No es un
-            recorrido de operador verificado.
-          </Popup>
-        </Polyline>
-      )}
+      <MapTiles />
+      {journey?.legs.map((leg, index) => {
+        const geometry = leg.roadGeometry;
+        if (!geometry) return null;
+        const route = network.routes.find((route) => route.id === leg.routeId);
+        const line = network.lines.find((line) => line.id === route?.line_id);
+        const points = geometry.coordinates.flat();
+        if (points.length < 2) return null;
+        return <Fragment key={`${leg.routeId}:${index}`}>
+          <Polyline positions={geometry.coordinates.map((segment) => segment.map(([lon, lat]) => [lat, lon] as LatLngTuple))}
+            pathOptions={{ className: "journey-route", color: leg.displayColor ?? line?.color ?? "#0f766e", weight: leg.displayColor ? leg.displayColor === "#2563eb" ? 8 : 4 : 6, opacity: .9, dashArray: geometry.approximate ? "10 4" : undefined }}>
+            <Popup><strong>{leg.displayLabel ?? `${line?.code} · ${line?.name}`}</strong><br />{geometry.approximate ? "Trazado referencial. Confirma los puntos de embarque y el recorrido actual." : "Trazado vial de referencia."}<br />
+              {geometry.sourceUrl ? <a href={geometry.sourceUrl} target="_blank" rel="noreferrer">Fuente: {geometry.source}</a> : geometry.source}
+            </Popup>
+          </Polyline>
+          {showJourneyEndpoints && [{ id: leg.from, point: points[0], label: index === 0 ? "Origen" : "Transbordo", symbol: index === 0 ? "A" : "↔" },
+            { id: leg.to, point: points.at(-1)!, label: index === journey.legs.length - 1 ? "Destino" : "Bajada para transbordo", symbol: index === journey.legs.length - 1 ? "B" : "↔" }].map((endpoint, position) => {
+              const stop = network.stops.find((stop) => stop.id === endpoint.id);
+              const title = `${endpoint.label}: ${stop ? stopDisplayName(stop) : "Paradero"}`;
+              return <Marker key={`${index}:${position}`} position={[endpoint.point[1], endpoint.point[0]]} title={title} alt={title}
+                eventHandlers={{ add: (event) => { (event.target as import("leaflet").Marker).getElement()?.setAttribute("aria-label", title); } }}
+                icon={divIcon({ className: "journey-endpoint", html: `<span>${endpoint.symbol}</span>`, iconSize: [30, 30], iconAnchor: [15, 15] })}>
+                <Popup><strong>{title}</strong><br />{geometry.approximate ? "Ubicación referencial sobre el trazado publicado; confirma el embarque." : "Punto de referencia del itinerario."}</Popup>
+              </Marker>;
+          })}
+        </Fragment>;
+      })}
       {simulating && journey && (
         <VehicleSimulation
+          onComplete={onSimulationComplete}
           key={journey.legs
             .map((leg) => `${leg.scheduleId}:${leg.from}:${leg.to}`)
             .join("|")}
@@ -157,7 +140,7 @@ export default function NetworkMap({
         />
       )}
       {showStops &&
-        network.stops.map((s) => (
+        network.stops.filter(hasCoordinates).filter((stop) => !journey || journey.legs.some((leg) => leg.stopIds.includes(stop.id))).map((s) => (
           <Marker
             key={s.id}
             position={[s.latitude, s.longitude]}
@@ -188,6 +171,7 @@ export default function NetworkMap({
               )}
               <br />
               Punto de referencia; no es un paradero oficial verificado.
+              {s.mapSourceUrl && <><br /><a href={s.mapSourceUrl} target="_blank" rel="noreferrer">Fuente de la ubicación referencial</a></>}
               {placeReference(s) && (
                 <>
                   <br />

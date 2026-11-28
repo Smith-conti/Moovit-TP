@@ -8,20 +8,21 @@ import { serviceOrUnavailable } from "@/features/service/repository";
 import { AlertCenter } from "@/features/service/alert-center";
 import { PageHeading } from "@/components/layout/page-heading";
 import { Heart, MapPin, BusFront, LockKeyhole } from "lucide-react";
+import { LocalFavorites } from "@/features/favorites/local-favorites";
+import { buildCuscoNetwork } from "@/features/network/cusco-network";
 export const dynamic = "force-dynamic";
 export default async function Favorites() {
   if (!isConfigured())
     return (
       <main>
         <PageHeading
-          eyebrow="TU RED PERSONAL"
           title="Tus favoritos"
-          description="Tus conexiones de siempre, listas para tu próximo viaje."
           icon="heart"
         />
         <p className="notice">
-          Configura Supabase para habilitar las cuentas de usuario.
+          Puedes guardar líneas y paradas en este navegador sin iniciar sesión.
         </p>
+        <LocalFavorites network={buildCuscoNetwork()} />
       </main>
     );
   const db = await supabaseServer();
@@ -32,18 +33,17 @@ export default async function Favorites() {
     return (
       <main>
         <PageHeading
-          eyebrow="TU RED PERSONAL"
           title="Tus favoritos"
-          description="Guarda los lugares y conexiones que más usas."
           icon="heart"
         />
+        <LocalFavorites network={buildCuscoNetwork()} />
         <section className="panel empty-state">
           <span className="empty-state-icon">
             <LockKeyhole size={32} strokeWidth={1.4} />
           </span>
-          <h2>Un espacio para tus próximos viajes</h2>
+          <h2>Tu cuenta</h2>
           <p className="muted mb-6">
-            Inicia sesión para guardar tus líneas y paradas.
+            Los favoritos del catálogo público se guardan en este navegador. Inicia sesión para acceder a tus datos de cuenta.
           </p>
           <Link
             href="/login"
@@ -63,9 +63,7 @@ export default async function Favorites() {
   return (
     <main>
       <PageHeading
-        eyebrow="TU RED PERSONAL"
         title="Tus favoritos"
-        description="Tus líneas y lugares de siempre, a un toque. Revisa sus horarios y mantente al tanto de sus avisos."
         icon="heart"
       >
         <span className="metric-pill">
@@ -89,6 +87,7 @@ export default async function Favorites() {
           <LogoutButton />
         </div>
       </div>
+      <LocalFavorites network={network} />
       {favorites.length > 0 && (
         <AlertCenter
           network={network}
@@ -117,7 +116,7 @@ export default async function Favorites() {
           <span className="empty-state-icon">
             <Heart size={36} strokeWidth={1.3} />
           </span>
-          <h2>Tu próxima conexión empieza aquí</h2>
+          <h2>Aún no tienes favoritos</h2>
           <p className="muted">
             Aún no tienes favoritos. Explora las{" "}
             <Link className="underline" href="/lineas">

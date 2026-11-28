@@ -10,7 +10,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
         </span>
         <h1>No pudimos cargar esta sección</h1>
         <p className="muted mb-6">
-          Comprueba la conexión y la configuración de Supabase.
+          Comprueba tu conexión e intenta de nuevo. También puedes volver al inicio y consultar otra sección.
         </p>
         <Button onClick={reset}>Reintentar</Button>
       </section>

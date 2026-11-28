@@ -104,6 +104,7 @@ export function ServiceAlertPanel({
           {error} No se puede confirmar el estado actual.
         </p>
       )}
+      {network.provenance && <p className="notice mt-3">Estas líneas no disponen de una fuente conectada de alertas ni posiciones en vivo. Confirma cambios de servicio con el operador.</p>}
       {!error && alerts.length === 0 && (
         <p className="muted">
           No hay avisos vigentes para esta selección. Esto no confirma la

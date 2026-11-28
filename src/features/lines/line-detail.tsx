@@ -44,7 +44,7 @@ export function LineDetailView({
   return (
     <main>
       <PageHeading
-        eyebrow={`CONOCE TU RECORRIDO · ${line.code}`}
+        eyebrow={line.code}
         title={line.name}
         description="Explora el recorrido en cada sentido y consulta el horario de tu parada. Los servicios y horarios de esta red son simulados."
         icon="lines"
@@ -63,7 +63,7 @@ export function LineDetailView({
               <BusFront size={19} />
             </span>
             <div>
-              <h2>Tu línea, paso a paso</h2>
+              <h2>Recorrido de la línea</h2>
               <small>Selecciona un sentido y una parada</small>
             </div>
           </div>

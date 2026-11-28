@@ -1,6 +1,8 @@
 import { supabaseServer } from "@/lib/supabase/server";
 import type { ServiceSnapshot } from "@/domain/services/transit";
+import { isConfigured } from "@/lib/supabase/server";
 export async function getServiceSnapshot(): Promise<ServiceSnapshot> {
+  if (!isConfigured()) return { arrivals: [], alerts: [], updatedAt: new Date().toISOString() };
   const db = await supabaseServer(),
     updatedAt = new Date().toISOString();
   const [arrivals, alerts] = await Promise.all([

@@ -3,16 +3,7 @@ export function AuthStory() {
   return (
     <aside className="auth-story">
       <div>
-        <p className="eyebrow">HECHO PARA MOVERTE MEJOR</p>
-        <h2>
-          Tu ciudad.
-          <br />
-          <span>Tus conexiones.</span>
-        </h2>
-        <p className="story-description">
-          Tus lugares favoritos y la información de tu viaje, en un mismo
-          espacio.
-        </p>
+        <h2>Tu cuenta</h2>
       </div>
       <div className="auth-story-art" aria-hidden="true">
         <svg viewBox="0 0 400 180" fill="none">
@@ -91,18 +82,17 @@ export function AuthStory() {
         <div className="auth-benefits">
           <span>
             <Heart size={16} />
-            Tus líneas y paradas, a un toque
+            Líneas y paradas favoritas
           </span>
           <span>
             <Bell size={16} />
-            Los avisos que te interesan
+            Avisos del viaje
           </span>
           <span>
             <MapPin size={16} />
-            Más cerca de tus próximos destinos
+            Consulta de rutas
           </span>
         </div>
-        <p className="auth-story-footer">CUSCO, PERÚ · CONECTA CON TU CIUDAD</p>
       </div>
     </aside>
   );

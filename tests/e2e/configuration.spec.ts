@@ -1,27 +1,29 @@
 import { test, expect } from "@playwright/test";
-test("explica cómo configurar Supabase sin romper la navegación", async ({
+test("permite consultar la red pública sin configurar Supabase", async ({
   page,
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: /Tu próximo viaje/ }),
+    page.getByRole("heading", { name: "Buscar rutas", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByText("Configura Supabase para consultar la red."),
+    page.getByLabel("Origen", { exact: true }),
   ).toBeVisible();
+  await expect(page.locator(".leaflet-container")).toBeVisible();
   await page.screenshot({
     path: "test-results/inicio-desktop.png",
     fullPage: true,
   });
   await page.getByRole("link", { name: "Líneas", exact: true }).click();
   await expect(
-    page.getByRole("heading", { name: "Líneas", exact: true }),
+    page.getByRole("heading", { name: "Líneas de Cusco", exact: true }),
   ).toBeVisible();
 });
 
 test("mantiene la navegación usable en móvil", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
+  await expect(page.locator(".leaflet-container")).toBeVisible();
   await expect(
     page.getByRole("link", { name: "Direcciones", exact: true }),
   ).toBeVisible();

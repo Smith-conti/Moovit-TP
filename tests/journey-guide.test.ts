@@ -9,6 +9,7 @@ import {
 } from "../src/domain/services/journey-guide";
 import type { Network } from "../src/domain/entities/network";
 import type { Journey } from "../src/domain/routing/planner";
+import { tripAlert } from "../src/domain/services/trip-alerts";
 const n: Network = {
   stops: [
     { id: "a", name: "Origen", latitude: -13.52, longitude: -71.98 },
@@ -49,6 +50,25 @@ const j: Journey = {
   ],
 };
 describe("acompañamiento de viaje", () => {
+  it("genera avisos de descenso, cambio de bus y llegada sin avisar antes de abordar", () => {
+    expect(tripAlert(n, j, initialGuide)).toBeNull();
+    expect(tripAlert(n, j, boardGuide(initialGuide))).toMatchObject({ key: "prepare:0:1", title: "Prepárate para transbordar" });
+    const transfer = advanceGuide(j, boardGuide(initialGuide));
+    expect(tripAlert(n, j, transfer)?.message).toContain("Ida 2");
+    expect(tripAlert(n, j, boardGuide(transfer))?.title).toBe("Prepárate para bajar");
+    expect(tripAlert(n, j, advanceGuide(j, boardGuide(transfer)))?.title).toBe("Llegaste a tu destino");
+  });
+  it("respeta la anticipación configurada por número de paradas", () => {
+    const longer: Journey = { ...j, legs: [{ ...j.legs[0], stopIds: ["a", "x", "y", "b"] }, j.legs[1]] };
+    const riding = boardGuide(initialGuide);
+    expect(tripAlert(n, longer, riding, 2)).toBeNull();
+    expect(tripAlert(n, longer, riding, 3)?.message).toContain("Faltan 3 paradas");
+    expect(tripAlert(n, longer, advanceGuide(longer, riding), 2)?.message).toContain("Faltan 2 paradas");
+    const twoBefore = advanceGuide(longer, riding);
+    const oneBefore = advanceGuide(longer, twoBefore);
+    expect(tripAlert(n, longer, oneBefore, 2)?.message).toContain("Falta 1 parada");
+    expect(tripAlert(n, longer, oneBefore, 2)?.key).not.toBe(tripAlert(n, longer, twoBefore, 2)?.key);
+  });
   it("no deduce el abordaje únicamente por la ubicación", () =>
     expect(
       gpsAdvance(n, j, initialGuide, { ...n.stops[0], accuracy: 5 }),

@@ -13,9 +13,9 @@ export function PageHeading({
   icon,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
-  description: string;
+  description?: string;
   icon: keyof typeof icons;
   children?: React.ReactNode;
 }) {
@@ -26,9 +26,9 @@ export function PageHeading({
         <span className="page-symbol">
           <Icon size={23} strokeWidth={1.7} />
         </span>
-        <p className="eyebrow">{eyebrow}</p>
+        {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
-        <p className="muted page-description">{description}</p>
+        {description && <p className="muted page-description">{description}</p>}
       </div>
       {children && <div className="page-heading-aside">{children}</div>}
     </div>

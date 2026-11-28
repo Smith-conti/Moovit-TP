@@ -7,7 +7,6 @@ export default function NotFound() {
         <span className="empty-state-icon">
           <MapPinned size={36} strokeWidth={1.4} />
         </span>
-        <p className="eyebrow">FUERA DE LA RUTA</p>
         <h1>404</h1>
         <h2>No encontramos esta página</h2>
         <p className="muted">

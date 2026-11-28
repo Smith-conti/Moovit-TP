@@ -1,6 +1,7 @@
 import roads from "@/data/cusco-roads.json";
 import type { Network } from "@/domain/entities/network";
 import type { Journey, Leg } from "@/domain/routing/planner";
+import { publishedGeometry } from "./published-geometry";
 export function attachRoadGeometry(
   network: Network,
   journey: Journey | null,
@@ -13,7 +14,10 @@ export function attachRoadGeometry(
       const { roadGeometry: oldGeometry, ...cleanLeg } = leg;
       void oldGeometry;
       const cached = roads.routes.find((r) => r.routeId === leg.routeId);
-      if (!cached) return cleanLeg;
+      if (!cached) {
+        const geometry = publishedGeometry(network, cleanLeg);
+        return geometry ? { ...cleanLeg, roadGeometry: geometry } : cleanLeg;
+      }
       const current = network.routeStops
         .filter((s) => s.route_id === leg.routeId)
         .sort((a, b) => a.sequence - b.sequence);
@@ -24,6 +28,7 @@ export function attachRoadGeometry(
           return (
             current[i]?.stop_id !== s.id ||
             !point ||
+            point.latitude === null || point.longitude === null ||
             Math.abs(point.latitude - s.latitude) > 0.0000001 ||
             Math.abs(point.longitude - s.longitude) > 0.0000001
           );

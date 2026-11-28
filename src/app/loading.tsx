@@ -2,7 +2,7 @@ export default function Loading() {
   return (
     <main aria-live="polite">
       <p className="muted mb-6" role="status">
-        Preparando tu próxima conexión…
+        Cargando…
       </p>
       <div className="skeleton skeleton-heading" aria-hidden="true" />
       <div className="workspace" aria-hidden="true">

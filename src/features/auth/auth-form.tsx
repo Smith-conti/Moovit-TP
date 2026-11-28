@@ -20,6 +20,7 @@ export function AuthForm({
         : "",
     );
   const router = useRouter();
+  const [showPassword, setShowPassword] = useState(false);
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
@@ -64,7 +65,7 @@ export function AuthForm({
       <p className="muted mb-6">
         {signup
           ? "Crea tu primera cuenta con un correo que puedas confirmar."
-          : "Si aún no tienes usuario, elige Crear cuenta para registrarte en Supabase."}
+          : "Accede con tu correo o elige Crear cuenta para registrarte."}
       </p>
       <div className="auth-tabs" aria-label="Tipo de acceso">
         <Button
@@ -94,7 +95,7 @@ export function AuthForm({
       </div>
       {!configured && (
         <p className="notice mb-5">
-          Configura Supabase para habilitar el acceso.
+          Las cuentas no están disponibles en este momento. Puedes consultar rutas y guardar favoritos en este navegador sin iniciar sesión.
         </p>
       )}
       <form id="auth-form" key={signup ? "signup" : "login"} onSubmit={submit}>
@@ -115,13 +116,14 @@ export function AuthForm({
           <input
             id="password"
             name="password"
-            type="password"
+            type={showPassword ? "text" : "password"}
             autoComplete={signup ? "new-password" : "current-password"}
             defaultValue={signup ? "" : (presentation?.password ?? "")}
             minLength={8}
             maxLength={128}
             required
           />
+          <button type="button" className="password-toggle" aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)}>{showPassword ? "Ocultar contraseña" : "Mostrar contraseña"}</button>
         </div>
         <Button disabled={busy || !configured} className="w-full">
           {busy ? "Procesando…" : signup ? "Crear cuenta" : "Iniciar sesión"}

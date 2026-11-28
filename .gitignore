@@ -1,9 +1,31 @@
+# Dependencias y archivos compilados
 node_modules/
 .next/
-.next-qa/
+.next-*/
+out/
+dist/
+*.tsbuildinfo
+.vercel/
+
+# Variables locales y credenciales
 .env*
 !.env.example
+certificates/
+playwright/.auth/
+.auth/
+supabase/.temp/
+
+# Pruebas y cobertura
 coverage/
 test-results/
 playwright-report/
-*.tsbuildinfo
+playwright/.cache/
+blob-report/
+
+# Registros y archivos del sistema
+*.log
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Los recursos PWA de public/ y los datos fuente de data/ se versionan.

@@ -18,7 +18,6 @@ export default async function Admin() {
   return (
     <main>
       <PageHeading
-        eyebrow="GESTIONA LA RED"
         title="Administración"
         description="Organiza líneas, puntos y horarios. Los cambios se reflejan en el catálogo y el planificador."
         icon="settings"

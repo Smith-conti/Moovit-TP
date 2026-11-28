@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useMemo, useRef, useState } from "react";
 import { Marker, Tooltip, useMap } from "react-leaflet";
 import { divIcon, type Marker as LeafletMarker } from "leaflet";
 import type { Journey } from "@/domain/routing/planner";
@@ -14,7 +14,9 @@ const vehicleIcon = divIcon({
   iconAnchor: [20, 20],
   tooltipAnchor: [0, -24],
 });
-export default function VehicleSimulation({ journey }: { journey: Journey }) {
+export default function VehicleSimulation({ journey, onComplete }: { journey: Journey; onComplete?: () => void }) {
+  const completed = useRef(false);
+  const announceCompletion = useEffectEvent(() => onComplete?.());
   const map = useMap();
   const track = useMemo(() => simulationTrack(journey), [journey]);
   const marker = useRef<LeafletMarker | null>(null);
@@ -47,6 +49,10 @@ export default function VehicleSimulation({ journey }: { journey: Journey }) {
         lastDisplay = time;
       }
       if (progress < 1) frame = requestAnimationFrame(tick);
+      else if (!completed.current) {
+        completed.current = true;
+        announceCompletion();
+      }
     }
     frame = requestAnimationFrame(tick);
     const visibility = () => {
@@ -112,6 +118,7 @@ export default function VehicleSimulation({ journey }: { journey: Journey }) {
             type="button"
             onClick={() => {
               elapsed.current = 0;
+              completed.current = false;
               setPercent(0);
               setPaused(false);
               setRestart((value) => value + 1);

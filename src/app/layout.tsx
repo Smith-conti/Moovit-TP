@@ -1,13 +1,18 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
-import { BusFront, MapPin, UserRound, FlaskConical } from "lucide-react";
+import { BusFront, MapPin, UserRound } from "lucide-react";
+import { PwaInstall } from "@/components/layout/pwa-install";
 import { Navigation } from "@/components/layout/navigation";
 import "./globals.css";
 export const metadata: Metadata = {
+  applicationName: "Cusco Conecta",
+  appleWebApp: { capable: true, title: "Cusco Conecta", statusBarStyle: "default" },
+  icons: { apple: "/icons/apple-touch-icon.png" },
   title: "Cusco Conecta | Tu ciudad, más cerca",
   description:
-    "Explora lugares de Cusco y planifica viajes sobre una red de transporte de prueba.",
+    "Consulta diez líneas de Cusco, sus recorridos completos y viajes con tiempos estimados.",
 };
+export const viewport: Viewport = { themeColor: "#123f34" };
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
@@ -25,7 +30,6 @@ export default function RootLayout({
               </span>
               <span>
                 Cusco<span className="brand-light">Conecta</span>
-                <small>LA CIUDAD, A TU ALCANCE</small>
               </span>
             </Link>
             <Navigation />
@@ -34,38 +38,28 @@ export default function RootLayout({
                 <MapPin size={14} />
                 Cusco, Perú
               </span>
-              <Link className="account-link" href="/favoritos">
+              <Link className="account-link" href="/favoritos" aria-label="Mi cuenta y favoritos">
                 <UserRound size={18} />
                 <span>Mi cuenta</span>
               </Link>
             </div>
           </div>
         </header>
-        <div className="demo-banner">
-          <div>
-            <FlaskConical size={14} />
-            <strong>Modo prototipo</strong>
-            <span className="banner-divider" />
-            <span>
-              Lugares reales de Cusco. Servicios y horarios simulados.
-            </span>
-          </div>
-        </div>
         <div id="main-content" tabIndex={-1}>
           {children}
         </div>
         <footer>
+          <PwaInstall />
           <div className="footer-brand">
             <BusFront size={20} />
             <strong>Cusco Conecta</strong>
-            <span>Una forma más simple de conectar con tu ciudad.</span>
           </div>
           <div className="footer-meta">
             <span>
               <MapPin size={13} />
               Cusco, Perú · America/Lima
             </span>
-            <span>Prototipo independiente · Sin operadores verificados</span>
+            <span>Aplicación independiente · Fuentes públicas de transporte</span>
           </div>
         </footer>
         <Navigation mobile />

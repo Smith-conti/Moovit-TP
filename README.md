@@ -1,19 +1,23 @@
 # Cusco Conecta
 
-Prototipo independiente de transporte público para Cusco. Origen y destino utilizan **lugares reales de la ciudad**, con nombres y coordenadas de OpenStreetMap. Los servicios, conexiones y horarios siguen siendo simulados; no representan operadores verificados. Las llegadas distinguen información programada, simulada y observaciones vigentes si existen; esta entrega no conecta por sí sola a un proveedor de tiempo real.
+Aplicación independiente de transporte público para Cusco con **10 líneas y 20 recorridos completos** obtenidos de fuentes públicas. El planificador calcula viajes directos y con transbordos, con tiempos estimados explícitos. La red pública, el catálogo, las paradas y los favoritos locales funcionan sin configurar Supabase. El mapa dibuja el tramo seleccionado con trazados colaborativos referenciales, colores por línea y marcadores de origen, destino y transbordo. No ofrece seguimiento de buses en vivo. Fuentes, hipótesis de tiempos y limitaciones en [datos-cusco.md](docs/datos-cusco.md).
 
 ## Ejecutar
 
-Requisitos: Node.js 20.9 o superior, npm y un proyecto Supabase con PostGIS. La base de Next.js sigue la [instalación oficial](https://nextjs.org/docs/app/getting-started/installation).
+El acceso de desarrollo por red local `http://192.168.0.218:3000/` está declarado en `allowedDevOrigins` de `next.config.ts`. Next.js 16 bloqueaba sus archivos JavaScript con 403, dejando la página en «Cargando mapa…». Si cambia la IP del equipo, actualiza ese hostname concreto; no se permiten orígenes arbitrarios. Esta configuración solo aplica al servidor de desarrollo.
+
+Para usar el catálogo y planificador públicos basta `npm install` y `npm run dev`; Supabase es opcional para cuentas y servicios administrados. Producción: `npm run build` y `npm start`. La compilación utiliza Webpack, compatible con esta versión de Next.js, porque Turbopack falla al iniciar el proceso de CSS en este entorno de Windows.
+
+Requisitos: Node.js 20.9 o superior y npm. Supabase con PostGIS es opcional para cuentas y administración.
 
 ```powershell
 npm.cmd install
-Copy-Item .env.example .env.local
-# Completar las dos variables públicas con los valores del proyecto Supabase.
 npm.cmd run dev
 ```
 
-Abrir http://localhost:3000. Sin variables de entorno se muestra una guía de configuración; no se utiliza una base alternativa local. Reiniciar el servidor tras cambiar las variables.
+Abrir [localhost:3000](http://localhost:3000). El catálogo público, el planificador y los favoritos del navegador funcionan sin variables de entorno.
+
+Para habilitar cuentas y administración, copiar `.env.example` a `.env.local`, completar las dos variables públicas de Supabase y preparar la base de datos según la sección siguiente. Reiniciar el servidor tras cambiar las variables. No incluir claves privilegiadas en variables `NEXT_PUBLIC_*`.
 
 Si ya tienes `.env` configurado, no hace falta crear `.env.local`. La guía para probar RF-01 a RF-05, sin modificar el informe académico, está en [rf01-rf05.md](docs/rf01-rf05.md).
 
@@ -38,6 +42,39 @@ insert into public.admin_users(user_id) values ('UUID-DEL-USUARIO') on conflict 
 No existe endpoint público para asignar administradores. `admin_users` no concede acceso a `anon` ni `authenticated`; `is_admin()` consulta esa tabla con privilegios limitados y `search_path` fijo. Los favoritos y perfiles solo son accesibles por su propietario. La red es de lectura pública y escritura administrativa. Ninguna clave privilegiada es necesaria para servir el catálogo.
 
 ## Datos y planificación
+
+El catálogo de `/lineas` enlaza al mapa de cada operador. Al abrir una línea por código o identificador se dibujan ambos sentidos: **azul para bajada y rojo para subida**, conservando el destino publicado junto a cada rótulo. El selector permite ver ambos o uno solo; las paradas se listan por sentido y al pulsarlas se enfoca su punto referencial. Los mapas de línea no presentan los dos sentidos como si fueran un viaje con transbordo.
+
+En `/paradas`, cada nombre aparece una sola vez. Al seleccionarlo se muestran sus puntos referenciales por línea, sentido y posición; «Punto por línea y sentido» permite enfocar uno. Estos puntos se calculan sobre los trazados publicados y no sustituyen las coordenadas de embarque verificadas. La proximidad usa esos puntos como estimación, y las líneas/horarios se agregan por el nombre elegido o se restringen al punto seleccionado. Una búsqueda sin resultados no conserva marcadores de la selección anterior.
+
+Si la cartografía falla o tarda más de ocho segundos, el mapa cambia automáticamente de OpenStreetMap al servidor alternativo de OSM France. Si ambos fallan, ofrece «Reintentar mapa» y conserva el itinerario. La carga comprueba las imágenes reales para evitar un aviso «Cargando» permanente con imágenes ya descargadas. Para diagnosticar el servidor activo: `node scripts/diagnose-map.mjs` (requiere Edge y el servidor en localhost:3000; acepta `MAP_DIAGNOSIS_URL` para otra dirección).
+
+Origen y destino muestran nombres de paraderos, sin empresa ni sentido. Elegir cualquiera de los dos filtra el otro por conexión dirigida, separando «Viaje directo» y «Con transbordo» (hasta dos cambios de bus). Los nombres repetidos se agrupan para buscar sus alternativas de salida y llegada; esta agrupación no crea transbordos entre paradas distintas. Se puede vaciar cada campo o pulsar «Limpiar selección» para cambiar de trayecto. El filtro no depende de la hora: «Buscar viaje» comprueba el servicio para la fecha y hora elegidas e informa cuando existe conexión pero no servicio en ese horario. Las líneas y rutas aparecen en los resultados. Cambiar un paradero o la fecha descarta los resultados anteriores.
+
+Después de calcular un viaje, el panel «Acompaña tu viaje» muestra destino, progreso y paraderos restantes. Permite elegir avisos con una anticipación de 1–3 paradas (dos por defecto), probarlos y habilitar notificaciones del navegador. Los avisos de descenso, transbordo y llegada aparecen en un modal.
+
+«Simular recorrido» avanza por paraderos cada tres segundos después de confirmar el abordaje, con pausa y reanudación. La simulación se detiene mientras se lee un aviso y para confirmar el siguiente abordaje. «Seguir recorrido manualmente» permite confirmar cada parada. Cuando hay una animación del vehículo en el mapa, su final también activa el modal de llegada, incluido después de reiniciarla. Las simulaciones no representan buses en vivo. Mantén la aplicación abierta: no hay push en segundo plano ni detección GPS en la red pública sin coordenadas verificadas.
+
+## Aplicación instalable (PWA)
+
+El botón **«Instalar aplicación»**, ubicado en el pie de página, abre la instalación nativa cuando el navegador la permite o muestra instrucciones. En iPhone se instala desde Safari mediante Compartir → Añadir a pantalla de inicio. La aplicación se abre en una ventana independiente desde `/direcciones`.
+
+Para instalarla desde un celular se necesita una dirección **HTTPS con certificado válido**. La dirección LAN `http://192.168.0.218:3000` sirve para consultar el sistema, pero no habilita la PWA completa. `localhost` permite pruebas locales sin HTTPS.
+
+```powershell
+npm.cmd run build
+npm.cmd start
+```
+
+El service worker se registra en producción. En desarrollo se puede habilitar explícitamente con `$env:NEXT_PUBLIC_ENABLE_PWA='1'` antes de iniciar el servidor. Al perder conexión muestra una pantalla de respaldo; buscar rutas, cargar mapas y acceder a cuentas siguen requiriendo internet. Solo se almacenan esa pantalla y los iconos, sin guardar respuestas de APIs, páginas de cuentas ni mapas.
+
+Detalles de instalación, iconos y pruebas en [pwa.md](docs/pwa.md).
+
+La red principal se construye desde `src/data/cusco-route-sequences.json`, importado con `scripts/import-cusco-routes.py` (Python y pdfplumber). Los PDF fuente se conservan en `data/cusco-route-sources/`. Se verifican los conteos de paradas de ambos sentidos de las diez líneas. No hace falta aplicar una migración para consultar esta red. Los tiempos por tramo se estiman distribuyendo la duración total publicada; cada abordaje supone cinco minutos de espera y cada transbordo reserva cinco minutos adicionales. El cálculo está limitado a dos transbordos. Las paradas sin coordenadas permanecen consultables sin asignarles posiciones ficticias. Los favoritos de estas líneas se guardan en el navegador.
+
+Para verificar el flujo actual: `npm run test:routes` (en Windows puede usarse `$env:PLAYWRIGHT_CHANNEL='msedge'`). Comprueba los veinte sentidos por API, navegación, favoritos y diseño móvil sin Supabase. Las pruebas de `tests/places` corresponden a los escenarios históricos D1/D2/D3 y requieren actualizarse para la red actual.
+
+### Seed histórico de demostración
 
 El seed contiene 3 conexiones de prueba, 12 lugares reales, 6 recorridos (ida y regreso), 192 salidas diarias entre 06:00 y 21:30 y una alerta informativa simulada. Los lugares incluyen Mercado de San Pedro, Plaza de Armas, Qorikancha, UNSAAC y Terminal Terrestre de Cusco. Las coordenadas son puntos o centros cartográficos de estos lugares, no paraderos oficiales verificados. Cada tramo del horario simulado dura 6 minutos. Generar nuevamente el SQL con `node scripts/generate-seed.mjs`.
 
@@ -72,18 +109,19 @@ npm run typecheck
 npm run lint
 npm test
 npm run build
-npx playwright install chromium
-npm run test:e2e
-npm run test:connected
-npm run test:places
+npm exec playwright install chromium
+npm run test:routes
+npm exec playwright test -- --config playwright.pwa.config.ts
 ```
 
-Si Edge ya está instalado en Windows, se puede evitar descargar Chromium: `$env:PLAYWRIGHT_CHANNEL='msedge'; npm run test:e2e`.
+Si Edge ya está instalado en Windows, se puede evitar descargar Chromium: `$env:PLAYWRIGHT_CHANNEL='msedge'` antes de ejecutar las pruebas de navegador.
+
+`test:routes` comprueba la red actual, los mapas, filtros, favoritos, avisos y presentación en móvil. La configuración PWA comprueba manifiesto, iconos, instalación, ayuda de iPhone y recuperación de conexión. Ambas usan un servidor aislado y `.next-qa`; ejecutarlas por separado. Para probar la PWA contra producción: compilar primero con `$env:CUSCO_QA='1'; npm run build` y después ejecutar su configuración con `$env:PWA_PRODUCTION='1'`.
 
 Los E2E verifican el estado sin configuración, registro y acceso, diseño móvil y protección de endpoints. `test:connected` utiliza `.env`; la prueba del nuevo itinerario requiere la migración 003 y se omite explícitamente si faltan los lugares nuevos. `test:places` prueba la interfaz completa con una copia local de los datos de referencia, sin escribir en Supabase y en un servidor separado del desarrollo. Las pruebas unitarias cubren rutas, geometrías parciales, invalidación de trazados al editar coordenadas u orden, validación administrativa, autenticación simulada, aislamiento de propietario en handlers y propagación de cookies. La suite opcional de integración con cuentas dedicadas está automatizada, pero **no se ha ejecutado**: requiere el proyecto y las cuentas de prueba descritos en [fase 6](docs/fase-6.md).
 
 ## Despliegue previsto en Vercel
 
-Importar el repositorio como proyecto Next.js y definir `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. Aplicar primero las tres migraciones y seed en Supabase. No subir `.env` ni `.env.local`. Configurar Site URL y redirects de localhost y producción en Supabase Auth según la guía de fase 6. No se ha creado repositorio Git, proyecto Vercel ni despliegue desde esta sesión.
+Importar el repositorio como proyecto Next.js y publicar con HTTPS para habilitar la PWA. Si se necesitan cuentas y administración, definir `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, preparar Supabase y configurar Site URL y redirects según la guía de fase 6. El catálogo público no necesita estas variables. No subir `.env` ni `.env.local`.
 
 El mapa usa teselas estándar de OpenStreetMap con atribución, sin descargas masivas, precarga ni modo offline. Su disponibilidad no está garantizada; revisar su [política de uso](https://operations.osmfoundation.org/policies/tiles/) y contratar un proveedor apropiado antes de aumentar tráfico. Los planes gratuitos de hosting y base de datos tienen límites que deben comprobarse antes del despliegue.

@@ -1,4 +1,17 @@
 @import "tailwindcss";
+
+.journey-endpoint span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #0f766e;
+  color: white;
+  font-weight: 800;
+  box-shadow: 0 2px 8px #0004;
+}
 @layer base {
   :root {
     --background: #f4f7f6;
@@ -43,7 +56,7 @@
     cursor: pointer;
   }
   button:disabled {
-    cursor: wait;
+    cursor: not-allowed;
   }
   a,
   button,
@@ -99,7 +112,7 @@
   }
   input::placeholder,
   textarea::placeholder {
-    color: #87988e;
+    color: #64786c;
   }
   input:hover,
   select:hover,
@@ -124,6 +137,18 @@
   input[type="color"] {
     padding: 7px;
     min-height: 49px;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    width: 20px;
+    height: 20px;
+    min-height: 20px;
+    flex: 0 0 20px;
+    padding: 0;
+    accent-color: #123f34;
+  }
+  a, button, summary, label, h1, h2, h3 {
+    overflow-wrap: anywhere;
   }
   summary {
     line-height: 1.5;
@@ -720,6 +745,81 @@ main {
   font-size: 22px;
   margin-bottom: 9px;
 }
+.operator-card {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+}
+.operator-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: stretch; }
+.operator-heading { display: flex; align-items: flex-start; gap: 14px; min-height: 82px; }
+.operator-symbol { display: grid; place-items: center; width: 48px; height: 48px; flex: 0 0 48px; border: 1px solid #e0e9e2; background: #f5f8f5; border-radius: 14px; }
+.operator-identity { min-width: 0; flex: 1; }
+.operator-identity .line-code { margin: 0 0 8px; white-space: nowrap; font-size: 12px; padding: 3px 9px; }
+.operator-open { flex-shrink: 0; color: #667b6e; margin-top: 3px; }
+.operator-heading:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+.operator-hours { display: flex; gap: 10px; align-items: flex-start; padding: 14px; background: #f2f6f3; border-radius: 12px; }
+.operator-hours > svg { flex-shrink: 0; margin-top: 2px; color: #526b5c; }
+.operator-hours p { margin: 4px 0 0; font-size: 14px; font-weight: 600; line-height: 1.6; }
+.operator-hours-pending { background: #fff7e8; }
+.operator-caption { display: block; font-size: 12px; font-weight: 700; letter-spacing: .03em; }
+.operator-directions { display: grid; gap: 16px; }
+.operator-direction { display: flex; align-items: flex-start; gap: 10px; }
+.operator-direction-icon { display: grid; place-items: center; flex: 0 0 30px; height: 30px; border-radius: 50%; background: #f1f5f7; }
+.operator-destination { margin: 4px 0; font-size: 14px; font-weight: 600; line-height: 1.5; }
+.operator-stats { margin: 0; font-size: 12px; color: #586c60; }
+.operator-information { border-top: 1px solid #e4ebe5; padding-top: 12px; font-size: 13px; color: #52685a; }
+.operator-information summary { cursor: pointer; min-height: 32px; font-weight: 600; }
+.operator-information p { margin: 10px 0; line-height: 1.7; }
+.operator-actions { margin-top: auto; display: grid; gap: 12px; }
+.operator-map-link { min-height: 46px; padding: 10px 14px; border-radius: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; background: #123f34; color: white; font-size: 14px; font-weight: 650; }
+.operator-map-link:hover { background: #1f5846; }
+.operator-actions > div { margin-top: 0; }
+.operator-actions .ui-button { width: 100%; justify-content: center; }
+.operator-actions p { margin-bottom: 0; }
+.operator-card .card-link {
+  padding: 0;
+  width: 100%;
+}
+.operator-card h3 {
+  font-size: 22px;
+  line-height: 1.3;
+  font-weight: 700;
+  margin: 0;
+}
+.operator-card > a,
+.operator-card .ui-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.map-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 4px 0 12px;
+  color: #245a44;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.pwa-install-trigger { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 14px; border: 1px solid #ccdcd1; border-radius: 10px; background: white; color: #123f34; font-size: 14px; font-weight: 650; cursor: pointer; }
+.pwa-install-dialog { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; border: 1px solid #dce6de; border-radius: 20px; padding: 26px; background: white; color: #173e32; box-shadow: 0 24px 90px #0d2b3650; }
+.pwa-install-dialog::backdrop { background: #112d3b99; backdrop-filter: blur(4px); }
+.pwa-install-dialog h2 { font-size: 24px; line-height: 1.3; }
+.pwa-install-dialog p { margin: 16px 0; line-height: 1.7; }
+.pwa-install-dialog .ui-button { width: 100%; justify-content: center; min-height: 44px; }
+.password-toggle {
+  min-height: 44px;
+  margin-top: 4px;
+  color: #245a44;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.map-shell[id] {
+  scroll-margin-top: 100px;
+}
 .card-meta {
   display: flex;
   gap: 16px;
@@ -869,6 +969,26 @@ main {
   font-size: 14px;
   line-height: 1.65;
 }
+.guide-heading { display: flex; align-items: center; gap: 12px; }
+.guide-symbol { display: grid; place-items: center; flex: 0 0 48px; height: 48px; border-radius: 14px; color: #174b3c; background: #e4efdf; }
+.guide-kicker { display: block; font-size: 11px; font-weight: 750; letter-spacing: .08em; color: #506c5c; }
+.guide-progress-card { margin-top: 20px; padding: 18px; border: 1px solid #dbe6dd; border-radius: 14px; background: white; }
+.guide-destination { display: flex; align-items: flex-start; gap: 10px; }
+.guide-destination > svg { flex-shrink: 0; margin-top: 3px; }
+.guide-destination strong { display: block; margin-top: 4px; }
+.guide-progress-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin: 16px 0 10px; font-size: 12px; color: #52685a; }
+.guide-progress-card progress { display: block; width: 100%; height: 8px; border: 0; border-radius: 8px; overflow: hidden; accent-color: #21694f; }
+.guide-progress-card progress::-webkit-progress-bar { background: #e9efe9; }
+.guide-progress-card progress::-webkit-progress-value { background: #21694f; }
+.guide-settings { margin-top: 18px; border-bottom: 1px solid #dbe6dd; padding-bottom: 14px; }
+.guide-settings > summary { cursor: pointer; padding: 10px 0; font-weight: 650; font-size: 14px; }
+.guide-settings fieldset { min-width: 0; }
+.trip-alert-dialog { position: fixed; inset: 0; margin: auto; width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 48px); overflow-y: auto; padding: 28px; border: 1px solid #d7e5d9; border-radius: 24px; background: white; color: #173e32; box-shadow: 0 24px 90px #0d2b3650; text-align: center; }
+.trip-alert-dialog::backdrop { background: #112d3b99; backdrop-filter: blur(4px); }
+.trip-alert-symbol { display: grid; place-items: center; width: 66px; height: 66px; margin: 0 auto 18px; border-radius: 50%; background: #edf5d4; color: #345c20; }
+.trip-alert-dialog h2 { font-size: 26px; line-height: 1.2; margin: 12px 0; }
+.trip-alert-dialog p { line-height: 1.7; margin: 12px 0 20px; }
+.trip-alert-dialog .ui-button { width: 100%; justify-content: center; }
 .guide-panel {
   border: 1px solid #d8e5cd;
   border-radius: 14px;
@@ -881,7 +1001,7 @@ main {
 .guide-panel .ui-button {
   font-size: 14px;
   padding: 10px 13px;
-  min-height: 39px;
+  min-height: 44px;
 }
 .guide-panel .muted {
   font-size: 14px;
@@ -1428,9 +1548,10 @@ footer {
   width: 100%;
   padding-left: 28px;
   font-size: 12px;
-  color: #93a08c;
+  color: #586c5e;
 }
 .footer-meta {
+  color: #586c5e;
   text-align: right;
   font-size: 12px;
   line-height: 1.9;
@@ -1569,6 +1690,12 @@ footer {
   }
   .map-legend .map-legend-note {
     display: none;
+  }
+  .map-legend > p.map-legend-note {
+    display: block;
+    width: 100%;
+    margin: 0;
+    color: #506656;
   }
   .page-heading-aside .metric-pill {
     padding: 11px;

@@ -1,11 +1,11 @@
 import { PlannerView } from "@/features/planner/planner-view";
 import { getNetwork } from "@/features/network/repository";
-import { isConfigured } from "@/lib/supabase/server";
 import { serviceOrUnavailable } from "@/features/service/repository";
 import { getFavorites } from "@/features/favorites/repository";
+import { limaDateTime } from "@/domain/services/transit";
 export const dynamic = "force-dynamic";
-export default async function Home() {
-  if (!isConfigured()) return <PlannerView network={null} />;
+export default async function Home({ searchParams }: { searchParams?: Promise<{ origin?: string; destination?: string }> }) {
+  const selection = await searchParams;
   let network = null;
   let service: Awaited<ReturnType<typeof serviceOrUnavailable>> | undefined;
   let favoriteStopIds: string[] = [];
@@ -25,6 +25,9 @@ export default async function Home() {
   return (
     <PlannerView
       network={network}
+      initialOrigin={selection?.origin}
+      initialDestination={selection?.destination}
+      initialDeparture={limaDateTime()}
       error={error}
       favoriteStopIds={favoriteStopIds}
       service={service?.snapshot}

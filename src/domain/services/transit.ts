@@ -54,6 +54,7 @@ export function distanceMeters(
   a: Pick<Stop, "latitude" | "longitude">,
   b: Pick<Stop, "latitude" | "longitude">,
 ) {
+  if (a.latitude === null || a.longitude === null || b.latitude === null || b.longitude === null) return Infinity;
   const rad = (n: number) => (n * Math.PI) / 180;
   const x =
     Math.sin(rad(b.latitude - a.latitude) / 2) ** 2 +
@@ -68,7 +69,7 @@ export function distanceMeters(
 }
 export function nearbyStops(
   stops: Stop[],
-  point: { latitude: number; longitude: number },
+  point: Pick<Stop, "latitude" | "longitude">,
   radius = 1500,
 ) {
   return stops

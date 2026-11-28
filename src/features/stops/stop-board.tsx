@@ -13,13 +13,19 @@ export function StopBoard({
   arrivals,
   now,
   routeId,
+  stopIds = [stopId],
 }: {
   network: Network;
   stopId: string;
   arrivals: Arrival[];
   now: Date;
   routeId?: string;
+  stopIds?: string[];
 }) {
+  if (network.provenance && network.routes.some((route) => route.service && network.routeStops.some((stop) => stopIds.includes(stop.stop_id) && stop.route_id === route.id))) {
+    const routes = network.routes.filter((route) => (!routeId || route.id === routeId) && route.service && network.routeStops.some((stop) => stopIds.includes(stop.stop_id) && stop.route_id === route.id));
+    return <div className="mt-4"><h3>Servicio referencial por línea</h3><p className="notice mt-3">Sin llegadas en vivo ni salidas exactas verificadas. El planificador estima una espera de 5 minutos y reparte la duración publicada entre paradas.</p><ul className="space-y-3 mt-4">{routes.map((route) => <li key={route.id}><Link className="underline" href={`/lineas/${route.line_id}`}>{route.name}</Link><p className="muted">{route.service!.hoursConfirmed ? `${clock(route.service!.start)}–${clock(route.service!.end)} · franja publicada desde cabecera` : "Batman: cierre de servicio por confirmar; cálculo limitado a la franja matinal 05:30–10:30"}</p><a className="underline" href={route.sourceUrl} target="_blank" rel="noreferrer">Recorrido y horario publicados</a></li>)}</ul></div>;
+  }
   const upcoming = nextDepartures(
     network,
     stopId,
