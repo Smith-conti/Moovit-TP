@@ -7,21 +7,19 @@ import { LogoutButton } from "@/features/auth/account-menu";
 import { serviceOrUnavailable } from "@/features/service/repository";
 import { AlertCenter } from "@/features/service/alert-center";
 import { PageHeading } from "@/components/layout/page-heading";
-import { Heart, MapPin, BusFront, LockKeyhole } from "lucide-react";
+import { LockKeyhole } from "lucide-react";
+import { SavedFavoriteCard } from "@/features/favorites/saved-favorite-card";
 import { LocalFavorites } from "@/features/favorites/local-favorites";
 import { buildCuscoNetwork } from "@/features/network/cusco-network";
 export const dynamic = "force-dynamic";
 export default async function Favorites() {
   if (!isConfigured())
     return (
-      <main>
+      <main className="favorites-page">
         <PageHeading
           title="Tus favoritos"
           icon="heart"
         />
-        <p className="notice">
-          Puedes guardar líneas y paradas en este navegador sin iniciar sesión.
-        </p>
         <LocalFavorites network={buildCuscoNetwork()} />
       </main>
     );
@@ -31,26 +29,15 @@ export default async function Favorites() {
   } = await db.auth.getUser();
   if (!user)
     return (
-      <main>
+      <main className="favorites-page">
         <PageHeading
           title="Tus favoritos"
           icon="heart"
         />
         <LocalFavorites network={buildCuscoNetwork()} />
-        <section className="panel empty-state">
-          <span className="empty-state-icon">
-            <LockKeyhole size={32} strokeWidth={1.4} />
-          </span>
-          <h2>Tu cuenta</h2>
-          <p className="muted mb-6">
-            Los favoritos del catálogo público se guardan en este navegador. Inicia sesión para acceder a tus datos de cuenta.
-          </p>
-          <Link
-            href="/login"
-            className="inline-block rounded-xl bg-teal-800 text-white px-5 py-3"
-          >
-            Iniciar sesión o crear cuenta
-          </Link>
+        <section className="favorites-signin">
+          <LockKeyhole size={22} aria-hidden="true" /><div><h2>Tu cuenta</h2><p>Inicia sesión para consultar los favoritos de tu cuenta.</p></div>
+          <Link href="/login">Iniciar sesión o crear cuenta</Link>
         </section>
       </main>
     );
@@ -61,16 +48,13 @@ export default async function Favorites() {
     serviceOrUnavailable(),
   ]);
   return (
-    <main>
+    <main className="favorites-page">
       <PageHeading
         title="Tus favoritos"
         icon="heart"
-      >
-        <span className="metric-pill">
-          <Heart size={18} />
-          <strong>{favorites.length}</strong> guardados
-        </span>
-      </PageHeading>
+      />
+      <details className="favorites-account">
+        <summary>Cuenta y sesión</summary>
       <div className="account-strip">
         <div className="account-identity">
           <span className="account-avatar" aria-hidden="true">
@@ -87,6 +71,7 @@ export default async function Favorites() {
           <LogoutButton />
         </div>
       </div>
+      </details>
       <LocalFavorites network={network} />
       {favorites.length > 0 && (
         <AlertCenter
@@ -111,66 +96,26 @@ export default async function Favorites() {
           stopIds={favorites.flatMap((f) => (f.stop_id ? [f.stop_id] : []))}
         />
       )}
-      {favorites.length === 0 ? (
-        <div className="panel empty-state">
-          <span className="empty-state-icon">
-            <Heart size={36} strokeWidth={1.3} />
-          </span>
-          <h2>Aún no tienes favoritos</h2>
-          <p className="muted">
-            Aún no tienes favoritos. Explora las{" "}
-            <Link className="underline" href="/lineas">
-              líneas
-            </Link>{" "}
-            o las{" "}
-            <Link className="underline" href="/paradas">
-              paradas
-            </Link>{" "}
-            y guarda las que más usas.
-          </p>
-        </div>
-      ) : (
-        <div className="grid-cards">
+      <section className="favorites-collection" aria-label="Favoritos de tu cuenta"><div className="favorites-collection-heading"><div><h2>Favoritos de tu cuenta</h2><p>Guardados con tu sesión.</p></div><span className="favorites-count">{favorites.length} guardados</span></div>
+      {favorites.length === 0 ? <p className="favorites-account-empty">No tienes favoritos asociados a esta cuenta.</p> : (
+        <div className="favorites-saved-grid">
           {favorites.map((f) => {
             const isLine = Boolean(f.line_id);
             const target = isLine
               ? network.lines.find((l) => l.id === f.line_id)
               : network.stops.find((s) => s.id === f.stop_id);
             return (
-              <article className="panel favorite-card" key={f.id}>
-                {isLine ? (
-                  <BusFront size={25} strokeWidth={1.5} />
-                ) : (
-                  <MapPin size={25} strokeWidth={1.5} />
-                )}
-                <p className="eyebrow mb-3">{isLine ? "LÍNEA" : "PARADA"}</p>
-                <h2>{target?.name ?? "Registro no disponible"}</h2>
-                {isLine && (
-                  <Link
-                    className="underline text-teal-800"
-                    href={`/lineas/${f.line_id}`}
-                  >
-                    Ver recorrido y horarios
-                  </Link>
-                )}
-                {!isLine && (
-                  <Link
-                    className="underline text-teal-800"
-                    href={`/paradas?q=${encodeURIComponent(target?.name ?? "")}`}
-                  >
-                    Ver líneas y próximas llegadas
-                  </Link>
-                )}
+              <SavedFavoriteCard key={f.id} kind={isLine ? "line" : "stop"} name={target?.name ?? "Registro no disponible"} href={isLine ? `/lineas/${f.line_id}` : `/paradas?q=${encodeURIComponent(target?.name ?? "")}`}>
                 <FavoriteButton
                   kind={isLine ? "line" : "stop"}
                   targetId={f.line_id ?? f.stop_id}
                   saved
                 />
-              </article>
+              </SavedFavoriteCard>
             );
           })}
         </div>
-      )}
+      )}</section>
     </main>
   );
 }
